@@ -3,146 +3,254 @@
    AURA DREAM MAKERS
    SERVICES PAGE STYLES
    File: assets/css/services.css
+   Theme: Electric Blue + Premium Gold
 ===================================================== */
 
-/* SERVICES HERO */
-.page-hero {
+
+/* =====================================================
+   01. SERVICES HERO
+===================================================== */
+
+.services-hero {
     position: relative;
-    overflow: hidden;
     isolation: isolate;
+    overflow: hidden;
 }
 
-.page-hero::before {
+.services-hero::before {
     content: "";
     position: absolute;
+
     width: 440px;
     height: 440px;
+
     top: -180px;
     right: -120px;
+
+    z-index: -1;
+    pointer-events: none;
+
     background: radial-gradient(
         circle,
         rgba(0, 170, 255, 0.2),
         transparent 70%
     );
+
     filter: blur(25px);
-    z-index: -1;
-    pointer-events: none;
 }
 
-.page-hero h1 {
+.services-hero h1 {
     animation: servicesTitleIn 0.9s ease both;
 }
 
-.page-hero .lead {
+.services-hero .lead {
     animation: servicesTextIn 1s ease 0.15s both;
 }
 
-/* SERVICES SECTION */
-.section {
+
+/* =====================================================
+   02. SERVICES SECTION
+===================================================== */
+
+.services-section {
     position: relative;
+    isolation: isolate;
 }
 
-.section-head {
-    margin-bottom: 38px;
+
+/* =====================================================
+   03. SERVICES HEADING
+===================================================== */
+
+.services-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 35px;
+
+    margin-bottom: 40px;
 }
 
-.section-head h2 {
+.services-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.services-heading .eyebrow {
     margin-bottom: 12px;
 }
 
-.section-head p {
+.services-heading h2 {
+    margin: 0;
+}
+
+.services-heading > p {
+    flex: 0 1 390px;
+
+    margin: 0;
+    padding-bottom: 5px;
+
     color: var(--muted);
-    line-height: 1.8;
+
+    font-size: 0.96rem;
+    line-height: 1.9;
 }
 
-/* SERVICES GRID */
-.grid.grid-3 {
+
+/* =====================================================
+   04. SERVICES GRID
+===================================================== */
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
     align-items: stretch;
+    gap: 24px;
 }
 
-/* SERVICE CARDS */
-.card {
+
+/* =====================================================
+   05. SERVICE CARDS
+===================================================== */
+
+.services-grid .service-card {
     position: relative;
-    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 100%;
+
+    padding: 26px;
+
     overflow: hidden;
+    isolation: isolate;
+
+    border: 1px solid var(--line);
+    border-radius: 20px;
+
     background: linear-gradient(
         145deg,
         rgba(18, 35, 68, 0.96),
         rgba(7, 17, 37, 0.98)
     );
-    border: 1px solid var(--line);
-    border-radius: 20px;
+
     transition:
         transform 0.45s ease,
         border-color 0.45s ease,
         box-shadow 0.45s ease;
 }
 
-.card:hover {
+.services-grid .service-card:hover {
     transform: translateY(-9px);
+
     border-color: rgba(0, 170, 255, 0.5);
+
     box-shadow:
         0 20px 45px rgba(0, 0, 0, 0.3),
         0 0 28px rgba(0, 170, 255, 0.1);
 }
 
-/* CARD TOP ACCENT */
-.card::before {
+
+/* Top Accent */
+
+.services-grid .service-card::before {
     content: "";
+
     position: absolute;
+
     top: 0;
     left: 0;
+
     width: 0;
     height: 2px;
+
     background: linear-gradient(
         90deg,
         var(--blue),
         var(--gold)
     );
+
     transition: width 0.5s ease;
 }
 
-.card:hover::before {
+.services-grid .service-card:hover::before {
     width: 100%;
 }
 
-/* SERVICE CARD BODY */
-.card-body {
-    position: relative;
-    padding: 26px;
+
+/* Bottom Accent */
+
+.services-grid .service-card::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--gold)
+    );
+
+    transition: width 0.5s ease;
 }
 
-.card-body h3 {
-    color: var(--text);
-    margin-bottom: 12px;
-    transition: color 0.3s ease;
+.services-grid .service-card:hover::after {
+    width: 100%;
 }
 
-.card:hover .card-body h3 {
-    color: var(--gold);
+
+/* =====================================================
+   06. SERVICE CARD TOP
+===================================================== */
+
+.service-card .service-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
 }
 
-.card-body p {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-/* SERVICE ICON */
-.card .icon {
+.service-card .icon {
     display: grid;
     place-items: center;
+
     width: 58px;
     height: 58px;
-    margin-bottom: 21px;
+
+    flex: 0 0 58px;
+
+    margin: 0;
+
+    border: 1px solid rgba(0, 170, 255, 0.25);
     border-radius: 17px;
+
     color: var(--gold);
+
     background: linear-gradient(
         145deg,
         rgba(0, 170, 255, 0.16),
         rgba(0, 170, 255, 0.04)
     );
-    border: 1px solid rgba(0, 170, 255, 0.25);
-    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.06);
+
+    box-shadow:
+        0 8px 25px rgba(0, 170, 255, 0.06);
+
+    font-size: 1.5rem;
+
     transition:
         transform 0.4s ease,
         color 0.4s ease,
@@ -150,50 +258,84 @@
         border-color 0.4s ease;
 }
 
-.card:hover .icon {
+.service-card:hover .icon {
     transform: translateY(-4px) rotate(-7deg) scale(1.08);
+
     color: var(--bg);
     background: var(--gold);
+
     border-color: var(--gold);
 }
 
-/* SERVICE CARD BOTTOM LINE */
-.card::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        var(--blue),
-        var(--gold)
-    );
-    transition: width 0.5s ease;
+.service-card .service-number {
+    color: rgba(148, 163, 184, 0.5);
+
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    transition: color 0.3s ease;
 }
 
-.card:hover::after {
-    width: 100%;
+.service-card:hover .service-number {
+    color: var(--gold);
 }
 
-/* SECTION BUTTONS */
-.section .btn {
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+
+/* =====================================================
+   07. SERVICE CARD CONTENT
+===================================================== */
+
+.service-card h3 {
+    margin: 0 0 13px;
+
+    color: var(--text);
+
+    font-size: 1.13rem;
+    line-height: 1.5;
+
+    transition: color 0.3s ease;
 }
 
-.section .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.18);
+.service-card:hover h3 {
+    color: var(--gold);
 }
 
-/* CTA BANNER */
-.banner {
+.service-card p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.93rem;
+    line-height: 1.85;
+}
+
+
+/* =====================================================
+   08. SERVICES CTA SECTION
+===================================================== */
+
+.services-cta-section {
     position: relative;
+    isolation: isolate;
+}
+
+.services-banner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 38px;
+
     overflow: hidden;
+
     border: 1px solid rgba(0, 170, 255, 0.25);
+    border-radius: 22px;
+
     background:
         radial-gradient(
             circle at 90% 10%,
@@ -207,22 +349,66 @@
         );
 }
 
-.banner h2 {
-    position: relative;
-    z-index: 1;
+.services-banner-content {
+    flex: 1;
+    min-width: 0;
 }
 
-.banner p {
+.services-banner-content .eyebrow {
+    margin-bottom: 12px;
+}
+
+.services-banner-content h2 {
+    position: relative;
+    z-index: 1;
+
+    margin: 0 0 14px;
+
+    color: var(--text);
+}
+
+.services-banner-content p {
+    max-width: 600px;
+
+    margin: 0;
+
     color: var(--muted);
+
     line-height: 1.8;
 }
 
-.banner .btn {
+.services-banner > .btn {
     position: relative;
     z-index: 1;
+
+    flex: 0 0 auto;
 }
 
-/* HERO ANIMATIONS */
+
+/* =====================================================
+   09. BUTTON EFFECTS
+===================================================== */
+
+.services-section .btn,
+.services-cta-section .btn {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.services-section .btn:hover,
+.services-cta-section .btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(0, 170, 255, 0.18);
+}
+
+
+/* =====================================================
+   10. HERO ANIMATIONS
+===================================================== */
+
 @keyframes servicesTitleIn {
     from {
         opacity: 0;
@@ -247,57 +433,146 @@
     }
 }
 
-/* TABLET RESPONSIVE */
-@media (max-width: 900px) {
-    .grid.grid-3 {
+
+/* =====================================================
+   11. TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .services-grid {
         gap: 18px;
     }
 
-    .card-body {
-        padding: 22px;
+    .services-grid .service-card {
+        padding: 23px;
     }
+
+    .services-heading {
+        gap: 25px;
+    }
+
+    .services-banner {
+        padding: 30px;
+    }
+
 }
 
-/* MOBILE RESPONSIVE */
+
+/* =====================================================
+   12. SMALL TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .services-heading {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .services-heading > p {
+        flex: 1;
+        max-width: 650px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   13. MOBILE
+===================================================== */
+
 @media (max-width: 680px) {
-    .page-hero {
+
+    .services-hero {
         padding-top: 65px;
         padding-bottom: 55px;
     }
 
-    .page-hero h1 {
+    .services-hero h1 {
         font-size: clamp(2.1rem, 9vw, 3rem);
     }
 
-    .grid.grid-3 {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    .services-heading {
+        margin-bottom: 28px;
     }
 
-    .card-body {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .services-grid .service-card {
         padding: 23px;
     }
 
-    .card .icon {
+    .service-card .icon {
         width: 54px;
         height: 54px;
+
+        flex-basis: 54px;
     }
 
-    .banner {
-        padding: 26px 20px;
+    .services-banner {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 22px;
+
+        padding: 27px 22px;
     }
+
+    .services-banner > .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+
+/* =====================================================
+   14. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .services-grid .service-card {
+        padding: 20px;
+    }
+
+    .service-card h3 {
+        font-size: 1.05rem;
+    }
+
+    .service-card p {
+        font-size: 0.88rem;
+    }
+
+}
+
+
+/* =====================================================
+   15. REDUCED MOTION
+===================================================== */
+
 @media (prefers-reduced-motion: reduce) {
-    .page-hero h1,
-    .page-hero .lead {
+
+    .services-hero h1,
+    .services-hero .lead {
         animation: none;
     }
 
-    .card,
-    .card .icon,
-    .section .btn {
+    .services-grid .service-card,
+    .service-card .icon,
+    .services-section .btn,
+    .services-cta-section .btn {
         transition: none;
     }
+
 }

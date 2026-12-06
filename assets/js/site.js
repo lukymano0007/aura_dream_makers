@@ -7,19 +7,22 @@
    Features:
    1. Dynamic Header & Footer
    2. Responsive Mobile Navigation
-   3. Scroll Animations
-   4. Gallery Filters
-   5. Image & Video Lightbox
-   6. Camera Capture & Retake
-   7. Photo Upload Preview
-   8. WhatsApp Booking Enquiry
-   9. Contact Email Enquiry
-   10. Website Share
-   11. 3D Card Hover Effects
+   3. Header Scroll Effect
+   4. Scroll Reveal Animations
+   5. Gallery Filters
+   6. Image & Video Lightbox
+   7. Camera Capture & Retake
+   8. Photo Upload Preview
+   9. WhatsApp Booking Enquiry
+   10. Contact Email Enquiry
+   11. Website Share
+   12. 3D Card Hover Effects
+   13. Dynamic Contact Details
 ========================================================= */
 
 (() => {
     "use strict";
+
 
     /* =====================================================
        01. CONFIGURATION
@@ -28,6 +31,8 @@
     const cfg = window.AURA_CONFIG || {};
 
     const studioName = cfg.studioName || "AURA DREAM MAKERS";
+    const tagline = cfg.tagline || "EVENT MANAGEMENT";
+
     const whatsappNumber = String(cfg.whatsappNumber || "")
         .replace(/\D/g, "");
 
@@ -36,42 +41,79 @@
     const instagram = cfg.instagram || "#";
     const locationName = cfg.location || "Tamil Nadu, India";
 
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+
+    /* Escape values before inserting configuration into HTML. */
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    const safeStudioName = escapeHTML(studioName);
+    const safeTagline = escapeHTML(tagline);
+    const safePhone = escapeHTML(phone);
+    const safeEmail = escapeHTML(email);
+    const safeLocation = escapeHTML(locationName);
+    const safeInstagram = escapeHTML(instagram);
+
+    const phoneLink = phone.replace(/[^\d+]/g, "");
+
+
+    /* =====================================================
+       02. NAVIGATION ITEMS
+    ===================================================== */
+
     const navItems = [
         ["Home", "index.html"],
         ["About", "about.html"],
         ["Events", "events.html"],
         ["Services", "services.html"],
         ["Gallery", "gallery.html"],
+        ["Videos", "videos.html"],
         ["Packages", "packages.html"],
         ["Booking", "booking.html"],
         ["Contact", "contact.html"]
     ];
 
-    const currentPage =
-        location.pathname.split("/").pop() || "index.html";
-
 
     /* =====================================================
-       02. DYNAMIC HEADER
+       03. DYNAMIC HEADER
     ===================================================== */
 
     const header = `
         <header class="topbar">
+
             <div class="container nav">
 
                 <a class="brand" href="index.html">
+
                     <img
                         src="assets/aura-dream-makers-logo.png"
-                        alt="${studioName} logo"
+                        alt="${safeStudioName} logo"
                     >
 
                     <span>
-                        ${studioName}
-                        <small>${cfg.tagline || "EVENT MANAGEMENT"}</small>
+                        ${safeStudioName}
+                        <small>${safeTagline}</small>
                     </span>
+
                 </a>
 
-                <nav class="navlinks" id="navlinks">
+
+                <nav
+                    class="navlinks"
+                    id="navlinks"
+                    aria-label="Main navigation"
+                >
+
                     ${navItems.map(([name, url]) => `
                         <a
                             href="${url}"
@@ -81,11 +123,14 @@
                             ${name}
                         </a>
                     `).join("")}
+
                 </nav>
+
 
                 <a class="btn header-booking-btn" href="booking.html">
                     PLAN YOUR EVENT ↗
                 </a>
+
 
                 <button
                     class="menu-btn"
@@ -99,6 +144,7 @@
                 </button>
 
             </div>
+
         </header>
     `;
 
@@ -106,7 +152,7 @@
 
 
     /* =====================================================
-       03. DYNAMIC FOOTER
+       04. DYNAMIC FOOTER
     ===================================================== */
 
     const footer = `
@@ -116,18 +162,21 @@
 
                 <div class="footer-grid">
 
+
+                    <!-- BRAND INFORMATION -->
+
                     <div>
 
                         <a class="brand" href="index.html">
 
                             <img
                                 src="assets/aura-dream-makers-logo.png"
-                                alt="${studioName} logo"
+                                alt="${safeStudioName} logo"
                             >
 
                             <span>
-                                ${studioName}
-                                <small>${cfg.tagline || "EVENT MANAGEMENT"}</small>
+                                ${safeStudioName}
+                                <small>${safeTagline}</small>
                             </span>
 
                         </a>
@@ -138,10 +187,11 @@
                             and unforgettable celebration experiences.
                         </p>
 
+
                         <div class="social">
 
                             <a
-                                href="${instagram}"
+                                href="${safeInstagram}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -157,11 +207,13 @@
                     </div>
 
 
+                    <!-- QUICK LINKS -->
+
                     <div>
 
                         <h4>Explore</h4>
 
-                        ${navItems.slice(1, 6).map(([name, url]) => `
+                        ${navItems.slice(1, 7).map(([name, url]) => `
                             <p>
                                 <a href="${url}">${name}</a>
                             </p>
@@ -170,23 +222,25 @@
                     </div>
 
 
+                    <!-- CONTACT INFORMATION -->
+
                     <div>
 
                         <h4>Get in touch</h4>
 
                         <p>
-                            <a href="tel:${phone.replace(/[^\d+]/g, "")}">
-                                ${phone || "Contact us"}
+                            <a href="tel:${escapeHTML(phoneLink)}">
+                                ${safePhone || "Contact us"}
                             </a>
                         </p>
 
                         <p>
-                            <a href="mailto:${email}">
-                                ${email || "Email us"}
+                            <a href="mailto:${safeEmail}">
+                                ${safeEmail || "Email us"}
                             </a>
                         </p>
 
-                        <p>${locationName}</p>
+                        <p>${safeLocation}</p>
 
                         <p>
                             <a href="booking.html">
@@ -199,11 +253,13 @@
                 </div>
 
 
+                <!-- COPYRIGHT -->
+
                 <div class="copyright">
 
                     <span>
                         © <span id="year"></span>
-                        ${studioName}. All rights reserved.
+                        ${safeStudioName}. All rights reserved.
                     </span>
 
                     <span>
@@ -227,13 +283,14 @@
 
 
     /* =====================================================
-       04. MOBILE NAVIGATION
+       05. MOBILE NAVIGATION
     ===================================================== */
 
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navlinks");
 
     function closeMenu() {
+
         if (!menuBtn || !navLinks) return;
 
         navLinks.classList.remove("open");
@@ -241,28 +298,43 @@
 
         menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.setAttribute("aria-label", "Open menu");
+
     }
 
+
     function toggleMenu() {
+
         if (!menuBtn || !navLinks) return;
 
         const isOpen = navLinks.classList.toggle("open");
 
         menuBtn.classList.toggle("active", isOpen);
-        menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+        menuBtn.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
         menuBtn.setAttribute(
             "aria-label",
             isOpen ? "Close menu" : "Open menu"
         );
+
     }
+
 
     menuBtn?.addEventListener("click", toggleMenu);
 
+
     navLinks?.querySelectorAll("a").forEach(link => {
+
         link.addEventListener("click", closeMenu);
+
     });
 
+
     document.addEventListener("click", event => {
+
         if (
             navLinks &&
             menuBtn &&
@@ -271,23 +343,41 @@
         ) {
             closeMenu();
         }
+
     });
 
+
     document.addEventListener("keydown", event => {
+
         if (event.key === "Escape") {
             closeMenu();
         }
+
+    });
+
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 900) {
+            closeMenu();
+        }
+
     });
 
 
     /* =====================================================
-       05. HEADER SCROLL EFFECT
+       06. HEADER SCROLL EFFECT
     ===================================================== */
 
     const topbar = document.querySelector(".topbar");
 
     function updateHeader() {
-        topbar?.classList.toggle("scrolled", window.scrollY > 25);
+
+        topbar?.classList.toggle(
+            "scrolled",
+            window.scrollY > 25
+        );
+
     }
 
     window.addEventListener("scroll", updateHeader, {
@@ -298,24 +388,23 @@
 
 
     /* =====================================================
-       06. TOAST NOTIFICATION
+       07. FLOATING BUTTONS & TOAST
     ===================================================== */
+
+    const whatsappURL = whatsappNumber
+        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+            `Hello ${studioName}! I would like to plan an event.`
+        )}`
+        : "#";
 
     document.body.insertAdjacentHTML(
         "beforeend",
         `
         <a
             class="whatsapp-float"
-            href="${
-                whatsappNumber
-                    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                        "Hello Aura Dream Makers! I would like to plan an event."
-                    )}`
-                    : "#"
-            }"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Contact Aura Dream Makers on WhatsApp"
+            href="${whatsappURL}"
+            ${whatsappNumber ? 'target="_blank" rel="noopener noreferrer"' : ""}
+            aria-label="Contact ${safeStudioName} on WhatsApp"
         >
             ◉
         </a>
@@ -329,13 +418,20 @@
             ↗
         </button>
 
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div
+            class="toast"
+            id="toast"
+            role="status"
+            aria-live="polite"
+        ></div>
         `
     );
+
 
     let toastTimer;
 
     function toast(message) {
+
         const toastElement = document.getElementById("toast");
 
         if (!toastElement) return;
@@ -346,13 +442,16 @@
         clearTimeout(toastTimer);
 
         toastTimer = setTimeout(() => {
+
             toastElement.classList.remove("show");
+
         }, 2800);
+
     }
 
 
     /* =====================================================
-       07. WEBSITE SHARE
+       08. WEBSITE SHARE
     ===================================================== */
 
     document.querySelectorAll("[data-share]").forEach(button => {
@@ -364,7 +463,7 @@
             const shareData = {
                 title: studioName,
                 text: "Discover unforgettable events with Aura Dream Makers!",
-                url: location.href
+                url: window.location.href
             };
 
             try {
@@ -375,7 +474,9 @@
 
                 } else if (navigator.clipboard?.writeText) {
 
-                    await navigator.clipboard.writeText(location.href);
+                    await navigator.clipboard.writeText(
+                        window.location.href
+                    );
 
                     toast("Website link copied successfully!");
 
@@ -399,125 +500,172 @@
 
 
     /* =====================================================
-       08. SCROLL REVEAL ANIMATIONS
+       09. SCROLL REVEAL ANIMATIONS
+       
+       Compatible with global style.css:
+       .reveal-hidden
+       .reveal-visible
     ===================================================== */
 
-    const revealElements = document.querySelectorAll(".reveal");
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if ("IntersectionObserver" in window) {
+    let revealObserver = null;
 
-        const revealObserver = new IntersectionObserver(
-            entries => {
 
-                entries.forEach(entry => {
+    function observeReveal(element) {
 
-                    if (entry.isIntersecting) {
+        if (!element) return;
 
-                        entry.target.classList.add("visible");
+        if (reduceMotion || !("IntersectionObserver" in window)) {
 
-                        revealObserver.unobserve(entry.target);
+            element.classList.remove("reveal-hidden");
+            element.classList.add("reveal-visible");
 
-                    }
+            return;
 
-                });
+        }
 
-            },
-            {
-                threshold: 0.12
-            }
-        );
+        if (!revealObserver) {
 
-        revealElements.forEach(element => {
-            revealObserver.observe(element);
-        });
+            revealObserver = new IntersectionObserver(
+                entries => {
 
-    } else {
+                    entries.forEach(entry => {
 
-        revealElements.forEach(element => {
-            element.classList.add("visible");
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.remove("reveal-hidden");
+                            entry.target.classList.add("reveal-visible");
+
+                            revealObserver.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -35px 0px"
+                }
+            );
+
+        }
+
+        element.classList.add("reveal-hidden");
+
+        revealObserver.observe(element);
+
+    }
+
+
+    document.querySelectorAll(".reveal").forEach(observeReveal);
+
+
+    /* =====================================================
+       10. 3D CARD TILT EFFECT
+    ===================================================== */
+
+    if (!reduceMotion) {
+
+        document.querySelectorAll(".tilt").forEach(element => {
+
+            element.addEventListener("mousemove", event => {
+
+                if (window.innerWidth < 900) return;
+
+                const rect = element.getBoundingClientRect();
+
+                if (!rect.width || !rect.height) return;
+
+                const x =
+                    (event.clientX - rect.left) / rect.width - 0.5;
+
+                const y =
+                    (event.clientY - rect.top) / rect.height - 0.5;
+
+                element.style.transform = `
+                    perspective(900px)
+                    rotateY(${x * 5}deg)
+                    rotateX(${-y * 5}deg)
+                    translateY(-5px)
+                `;
+
+            });
+
+
+            element.addEventListener("mouseleave", () => {
+
+                element.style.transform = "";
+
+            });
+
         });
 
     }
 
 
     /* =====================================================
-       09. 3D CARD TILT EFFECT
-    ===================================================== */
-
-    document.querySelectorAll(".tilt").forEach(element => {
-
-        element.addEventListener("mousemove", event => {
-
-            if (window.innerWidth < 900) return;
-
-            const rect = element.getBoundingClientRect();
-
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-            element.style.transform = `
-                perspective(900px)
-                rotateY(${x * 5}deg)
-                rotateX(${-y * 5}deg)
-                translateY(-5px)
-            `;
-
-        });
-
-        element.addEventListener("mouseleave", () => {
-            element.style.transform = "";
-        });
-
-    });
-
-
-    /* =====================================================
-       10. GALLERY IMAGE & VIDEO DATA
+       11. GALLERY MEDIA DATA
+       
+       Confirm that these files exist in:
+       assets/images/
+       assets/videos/
     ===================================================== */
 
     const galleryItems = [
 
         {
-            src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+            src: "assets/images/wedding.jpg",
             cat: "wedding",
-            name: "Wedding Celebration"
+            name: "Wedding Celebration",
+            type: "image"
         },
 
         {
-            src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
-            cat: "wedding",
-            name: "Grand Wedding Moments"
-        },
-
-        {
-            src: "https://images.unsplash.com/photo-1507504031003-b417219a0a34?auto=format&fit=crop&w=1200&q=85",
-            cat: "concert",
-            name: "Live Event Production"
-        },
-
-        {
-            src: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85",
+            src: "assets/images/birthday.jpg",
             cat: "birthday",
-            name: "Celebration Styling"
+            name: "Birthday Celebration",
+            type: "image"
         },
 
         {
-            src: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=85",
-            cat: "corporate",
-            name: "Corporate Event"
-        },
-
-        {
-            src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85",
+            src: "assets/images/concert.jpg",
             cat: "concert",
-            name: "Stage and Lights"
+            name: "Concert Production",
+            type: "image"
         },
 
         {
-            src: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-            poster: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85",
+            src: "assets/images/event-production.jpg",
+            cat: "corporate",
+            name: "Corporate Event Production",
+            type: "image"
+        },
+
+        {
+            src: "assets/videos/wedding-highlight.mp4",
+            poster: "assets/images/wedding.jpg",
             cat: "video",
-            name: "Event Film Highlight",
+            name: "Wedding Film Highlight",
+            type: "video"
+        },
+
+        {
+            src: "assets/videos/birthday-event.mp4",
+            poster: "assets/images/birthday.jpg",
+            cat: "video",
+            name: "Birthday Event Film",
+            type: "video"
+        },
+
+        {
+            src: "assets/videos/concert-event.mp4",
+            poster: "assets/images/concert.jpg",
+            cat: "video",
+            name: "Concert Event Film",
             type: "video"
         }
 
@@ -525,7 +673,7 @@
 
 
     /* =====================================================
-       11. GALLERY FILTER & RENDER
+       12. GALLERY FILTER & RENDER
     ===================================================== */
 
     function initGallery() {
@@ -536,6 +684,7 @@
 
         const filterButtons = document.querySelectorAll(".filter");
 
+
         function renderGallery(category = "all") {
 
             const filteredItems = galleryItems.filter(item => {
@@ -544,34 +693,59 @@
 
             });
 
-            grid.innerHTML = filteredItems.map(item => {
+
+            if (!filteredItems.length) {
+
+                grid.innerHTML = `
+                    <p class="gallery-fallback">
+                        No gallery items are available in this category yet.
+                    </p>
+                `;
+
+                return;
+
+            }
+
+
+            grid.innerHTML = filteredItems.map((item, index) => {
 
                 const imageSource = item.poster || item.src;
 
+                const safeSource = escapeHTML(item.src);
+                const safePoster = escapeHTML(item.poster || "");
+                const safeName = escapeHTML(item.name);
+                const safeCategory = escapeHTML(item.cat);
+
+                const isVideo = item.type === "video";
+
                 return `
                     <div
-                        class="gallery-item reveal visible"
-                        data-src="${item.src}"
-                        data-poster="${item.poster || ""}"
-                        data-type="${item.type || "image"}"
-                        data-name="${item.name}"
+                        class="gallery-item ${isVideo ? "video-item" : ""}"
+                        data-src="${safeSource}"
+                        data-poster="${safePoster}"
+                        data-type="${item.type}"
+                        data-name="${safeName}"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Open ${safeName}"
                     >
 
                         <img
-                            src="${imageSource}"
-                            alt="${item.name}"
+                            src="${escapeHTML(imageSource)}"
+                            alt="${safeName}"
                             loading="lazy"
+                            decoding="async"
                         >
 
                         <div class="glabel">
 
                             <b>
-                                ${item.type === "video" ? "▶ " : ""}
-                                ${item.name}
+                                ${isVideo ? "▶ " : ""}
+                                ${safeName}
                             </b>
 
                             <div class="eyebrow">
-                                ${item.cat}
+                                ${safeCategory}
                             </div>
 
                         </div>
@@ -581,21 +755,31 @@
 
             }).join("");
 
+
+            grid.querySelectorAll(".gallery-item").forEach(observeReveal);
+
         }
 
+
         renderGallery("all");
+
 
         filterButtons.forEach(button => {
 
             button.addEventListener("click", () => {
 
                 filterButtons.forEach(item => {
+
                     item.classList.remove("active");
                     item.setAttribute("aria-pressed", "false");
+
                 });
 
+
                 button.classList.add("active");
+
                 button.setAttribute("aria-pressed", "true");
+
 
                 const category =
                     button.dataset.filter ||
@@ -608,7 +792,8 @@
 
         });
 
-        grid.addEventListener("click", event => {
+
+        function handleGalleryOpen(event) {
 
             const item = event.target.closest(".gallery-item");
 
@@ -618,7 +803,37 @@
                 item.dataset.src,
                 item.dataset.name,
                 item.dataset.type,
-                item.dataset.poster
+                item.dataset.poster,
+                item
+            );
+
+        }
+
+
+        grid.addEventListener("click", handleGalleryOpen);
+
+
+        grid.addEventListener("keydown", event => {
+
+            if (
+                event.key !== "Enter" &&
+                event.key !== " "
+            ) {
+                return;
+            }
+
+            const item = event.target.closest(".gallery-item");
+
+            if (!item) return;
+
+            event.preventDefault();
+
+            openLightbox(
+                item.dataset.src,
+                item.dataset.name,
+                item.dataset.type,
+                item.dataset.poster,
+                item
             );
 
         });
@@ -627,10 +842,12 @@
 
 
     /* =====================================================
-       12. GALLERY LIGHTBOX
+       13. IMAGE & VIDEO LIGHTBOX
     ===================================================== */
 
     let lightbox = null;
+    let lastFocusedGalleryItem = null;
+
 
     function createLightbox() {
 
@@ -645,6 +862,7 @@
                 role="dialog"
                 aria-modal="true"
                 aria-label="Gallery preview"
+                aria-hidden="true"
             >
 
                 <button
@@ -662,6 +880,7 @@
                     <video
                         controls
                         playsinline
+                        preload="metadata"
                         style="display:none"
                     ></video>
 
@@ -673,7 +892,9 @@
             `
         );
 
+
         lightbox = document.getElementById("lightbox");
+
 
         lightbox.addEventListener("click", event => {
 
@@ -686,12 +907,19 @@
 
         });
 
+
         return lightbox;
 
     }
 
 
-    function openLightbox(src, name, type = "image", poster = "") {
+    function openLightbox(
+        src,
+        name,
+        type = "image",
+        poster = "",
+        triggerElement = null
+    ) {
 
         const box = createLightbox();
 
@@ -699,24 +927,27 @@
         const video = box.querySelector("video");
         const caption = box.querySelector("p");
 
+        lastFocusedGalleryItem = triggerElement;
+
         caption.textContent = name || "";
+
 
         if (type === "video") {
 
             image.style.display = "none";
+            image.removeAttribute("src");
 
             video.style.display = "block";
             video.src = src;
             video.poster = poster || "";
 
-            video.play().catch(() => {
-                toast("Press play to watch the video.");
-            });
+            video.load();
 
         } else {
 
             video.pause();
             video.removeAttribute("src");
+            video.removeAttribute("poster");
             video.load();
 
             video.style.display = "none";
@@ -727,8 +958,14 @@
 
         }
 
+
         box.classList.add("open");
+
+        box.setAttribute("aria-hidden", "false");
+
         document.body.style.overflow = "hidden";
+
+        box.querySelector(".lightbox-close")?.focus();
 
     }
 
@@ -742,13 +979,23 @@
         const video = box.querySelector("video");
 
         if (video) {
+
             video.pause();
             video.removeAttribute("src");
+            video.removeAttribute("poster");
             video.load();
+
         }
 
         box.classList.remove("open");
+
+        box.setAttribute("aria-hidden", "true");
+
         document.body.style.overflow = "";
+
+        lastFocusedGalleryItem?.focus();
+
+        lastFocusedGalleryItem = null;
 
     }
 
@@ -761,11 +1008,12 @@
 
     });
 
+
     initGallery();
 
 
     /* =====================================================
-       13. CAMERA SETUP
+       14. CAMERA ELEMENTS
     ===================================================== */
 
     let cameraStream = null;
@@ -781,6 +1029,10 @@
     const retakeButton = document.getElementById("retakePhoto");
     const photoUpload = document.getElementById("photoUpload");
 
+
+    /* =====================================================
+       15. STOP CAMERA
+    ===================================================== */
 
     function stopCamera() {
 
@@ -801,11 +1053,16 @@
     }
 
 
+    /* =====================================================
+       16. CLEAR UPLOADED PHOTO
+    ===================================================== */
+
     function clearUploadedPhoto() {
 
         if (uploadedPhotoURL) {
 
             URL.revokeObjectURL(uploadedPhotoURL);
+
             uploadedPhotoURL = null;
 
         }
@@ -813,16 +1070,27 @@
     }
 
 
+    /* =====================================================
+       17. START CAMERA
+    ===================================================== */
+
     async function startCamera() {
 
         if (!cameraVideo) return;
 
         if (!navigator.mediaDevices?.getUserMedia) {
 
-            toast("Camera is not supported. Please upload a photo.");
+            toast("Camera is unavailable. Please upload a photo.");
+
             return;
 
         }
+
+
+        if (startCameraButton) {
+            startCameraButton.disabled = true;
+        }
+
 
         try {
 
@@ -838,10 +1106,13 @@
 
             });
 
+
             cameraVideo.srcObject = cameraStream;
+
             cameraVideo.style.display = "block";
 
             await cameraVideo.play();
+
 
             if (cameraPlaceholder) {
                 cameraPlaceholder.style.display = "none";
@@ -861,11 +1132,28 @@
 
             toast("Camera is ready!");
 
+
         } catch (error) {
 
             console.error("Camera error:", error);
 
+            stopCamera();
+
+            if (cameraVideo) {
+                cameraVideo.style.display = "none";
+            }
+
+            if (captureButton) {
+                captureButton.disabled = true;
+            }
+
             toast("Camera permission unavailable. Please upload a photo.");
+
+        } finally {
+
+            if (startCameraButton) {
+                startCameraButton.disabled = false;
+            }
 
         }
 
@@ -876,7 +1164,7 @@
 
 
     /* =====================================================
-       14. CAPTURE PHOTO
+       18. CAPTURE PHOTO
     ===================================================== */
 
     captureButton?.addEventListener("click", () => {
@@ -888,9 +1176,11 @@
         ) {
 
             toast("Please start the camera first.");
+
             return;
 
         }
+
 
         clearUploadedPhoto();
 
@@ -900,9 +1190,13 @@
         const context = captureCanvas.getContext("2d");
 
         if (!context) {
+
             toast("Unable to capture photo.");
+
             return;
+
         }
+
 
         context.drawImage(
             cameraVideo,
@@ -911,6 +1205,7 @@
             captureCanvas.width,
             captureCanvas.height
         );
+
 
         if (capturedImage) {
 
@@ -923,9 +1218,11 @@
 
         }
 
+
         cameraVideo.style.display = "none";
 
         stopCamera();
+
 
         if (retakeButton) {
             retakeButton.style.display = "inline-flex";
@@ -941,7 +1238,7 @@
 
 
     /* =====================================================
-       15. RETAKE PHOTO
+       19. RETAKE PHOTO
     ===================================================== */
 
     retakeButton?.addEventListener("click", async () => {
@@ -953,8 +1250,11 @@
         }
 
         if (capturedImage) {
+
             capturedImage.removeAttribute("src");
+
             capturedImage.style.display = "none";
+
         }
 
         if (retakeButton) {
@@ -967,7 +1267,7 @@
 
 
     /* =====================================================
-       16. PHOTO UPLOAD PREVIEW
+       20. PHOTO UPLOAD PREVIEW
     ===================================================== */
 
     photoUpload?.addEventListener("change", event => {
@@ -976,13 +1276,30 @@
 
         if (!file) return;
 
+
         if (!file.type.startsWith("image/")) {
 
             toast("Please select a valid image.");
+
             photoUpload.value = "";
+
             return;
 
         }
+
+
+        const maxFileSize = 10 * 1024 * 1024;
+
+        if (file.size > maxFileSize) {
+
+            toast("Please select an image smaller than 10 MB.");
+
+            photoUpload.value = "";
+
+            return;
+
+        }
+
 
         clearUploadedPhoto();
 
@@ -990,9 +1307,11 @@
 
         uploadedPhotoURL = URL.createObjectURL(file);
 
+
         if (capturedImage) {
 
             capturedImage.src = uploadedPhotoURL;
+
             capturedImage.style.display = "block";
 
         }
@@ -1019,7 +1338,7 @@
 
 
     /* =====================================================
-       17. BOOKING FORM - WHATSAPP
+       21. FORM VALUE HELPER
     ===================================================== */
 
     function getFormValue(form, fieldNames) {
@@ -1039,6 +1358,10 @@
     }
 
 
+    /* =====================================================
+       22. BOOKING FORM MESSAGE
+    ===================================================== */
+
     function bookingMessage(form) {
 
         const name = getFormValue(form, ["name", "fullName"]);
@@ -1047,8 +1370,13 @@
         const date = getFormValue(form, ["date", "eventDate"]);
         const guests = getFormValue(form, ["guests", "guestCount"]);
         const venue = getFormValue(form, ["location", "venue"]);
-        const budget = getFormValue(form, ["budget"]);
+        const budget = getFormValue(form, ["budget", "eventBudget"]);
         const message = getFormValue(form, ["message", "requirements"]);
+
+        const hasPhoto = Boolean(
+            capturedImage?.getAttribute("src") ||
+            photoUpload?.files?.length
+        );
 
         return `
 Hello ${studioName}!
@@ -1066,6 +1394,8 @@ Budget: ${budget}
 Additional Requirements:
 ${message}
 
+Event Reference Photo: ${hasPhoto ? "Selected - I will attach it separately." : "Not provided."}
+
 Please contact me with more details.
 
 Thank you!
@@ -1073,6 +1403,10 @@ Thank you!
 
     }
 
+
+    /* =====================================================
+       23. BOOKING FORM - WHATSAPP
+    ===================================================== */
 
     const bookingForm = document.getElementById("bookingForm");
 
@@ -1082,23 +1416,36 @@ Thank you!
 
         if (!bookingForm.reportValidity()) return;
 
+
         if (!whatsappNumber) {
 
             toast("Please configure the WhatsApp number.");
+
             return;
 
         }
 
+
         const message = bookingMessage(bookingForm);
 
-        const whatsappURL =
+        const url =
             `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-        window.open(
-            whatsappURL,
+
+        const whatsappWindow = window.open(
+            url,
             "_blank",
             "noopener,noreferrer"
         );
+
+
+        if (!whatsappWindow) {
+
+            toast("Please allow pop-ups to open WhatsApp.");
+
+            return;
+
+        }
 
         toast("Opening your WhatsApp booking enquiry...");
 
@@ -1106,7 +1453,7 @@ Thank you!
 
 
     /* =====================================================
-       18. CONTACT FORM - EMAIL
+       24. CONTACT FORM - EMAIL
     ===================================================== */
 
     const contactForm = document.getElementById("contactForm");
@@ -1117,18 +1464,22 @@ Thank you!
 
         if (!contactForm.reportValidity()) return;
 
-        if (!email || email === "your-email@example.com") {
+
+        if (!email) {
 
             toast("Please configure the studio email address.");
+
             return;
 
         }
+
 
         const name = getFormValue(contactForm, ["name", "fullName"]);
         const visitorEmail = getFormValue(contactForm, ["email"]);
         const visitorPhone = getFormValue(contactForm, ["phone", "mobile"]);
         const eventType = getFormValue(contactForm, ["event", "eventType"]);
         const message = getFormValue(contactForm, ["message", "requirements"]);
+
 
         const subject = `New Event Enquiry - ${name}`;
 
@@ -1148,10 +1499,12 @@ ${message}
 Sent from the ${studioName} website.
         `.trim();
 
+
         const mailtoURL =
             `mailto:${email}` +
             `?subject=${encodeURIComponent(subject)}` +
             `&body=${encodeURIComponent(body)}`;
+
 
         window.location.href = mailtoURL;
 
@@ -1161,9 +1514,9 @@ Sent from the ${studioName} website.
 
 
     /* =====================================================
-       19. CONFIGURATION DATA ATTRIBUTES
+       25. CONFIGURATION DATA ATTRIBUTES
        
-       Optional HTML usage:
+       Supported HTML:
        <span data-config="phone"></span>
        <span data-config="email"></span>
        <span data-config="location"></span>
@@ -1172,12 +1525,13 @@ Sent from the ${studioName} website.
 
     const configValues = {
         studioName,
-        tagline: cfg.tagline || "EVENT MANAGEMENT",
+        tagline,
         phone,
         email,
         location: locationName,
         instagram
     };
+
 
     document.querySelectorAll("[data-config]").forEach(element => {
 
@@ -1186,14 +1540,24 @@ Sent from the ${studioName} website.
 
         if (!value) return;
 
+
         if (element.tagName === "A") {
 
             if (key === "phone") {
-                element.href = `tel:${value.replace(/[^\d+]/g, "")}`;
+
+                element.href = `tel:${phoneLink}`;
+
             } else if (key === "email") {
-                element.href = `mailto:${value}`;
-            } else {
-                element.href = value;
+
+                element.href = `mailto:${email}`;
+
+            } else if (key === "instagram") {
+
+                element.href = instagram;
+
+                element.target = "_blank";
+                element.rel = "noopener noreferrer";
+
             }
 
         } else {
@@ -1206,7 +1570,18 @@ Sent from the ${studioName} website.
 
 
     /* =====================================================
-       20. CLEANUP WHEN LEAVING PAGE
+       26. DYNAMIC CURRENT YEAR
+    ===================================================== */
+
+    const currentYear = document.getElementById("year");
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
+
+
+    /* =====================================================
+       27. CAMERA & RESOURCE CLEANUP
     ===================================================== */
 
     window.addEventListener("pagehide", () => {
@@ -1215,13 +1590,23 @@ Sent from the ${studioName} website.
 
         clearUploadedPhoto();
 
+        if (lightbox) {
+
+            const video = lightbox.querySelector("video");
+
+            if (video) {
+                video.pause();
+            }
+
+        }
+
         document.body.style.overflow = "";
 
     });
 
 
     /* =====================================================
-       21. WEBSITE INITIALIZATION
+       28. WEBSITE INITIALIZATION
     ===================================================== */
 
     console.log(
@@ -1230,7 +1615,7 @@ Sent from the ${studioName} website.
     );
 
     console.log(
-        "%cWebsite successfully initialized.",
+        "%cWebsite JavaScript loaded.",
         "color:#f4b82e;font-size:12px;"
     );
 

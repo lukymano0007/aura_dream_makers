@@ -3,66 +3,100 @@
    AURA DREAM MAKERS
    GALLERY PAGE STYLES
    File: assets/css/gallery.css
+   Theme: Electric Blue + Premium Gold
 ===================================================== */
 
-/* GALLERY HERO */
-.page-hero {
+
+/* =====================================================
+   01. GALLERY HERO
+===================================================== */
+
+.gallery-hero {
     position: relative;
-    overflow: hidden;
     isolation: isolate;
+    overflow: hidden;
 }
 
-.page-hero::before {
+.gallery-hero::before {
     content: "";
     position: absolute;
     width: 440px;
     height: 440px;
     top: -180px;
     right: -120px;
+    z-index: -1;
+    pointer-events: none;
+
     background: radial-gradient(
         circle,
         rgba(0, 170, 255, 0.2),
         transparent 70%
     );
+
     filter: blur(25px);
-    z-index: -1;
-    pointer-events: none;
 }
 
-.page-hero h1 {
+.gallery-hero h1 {
     animation: galleryTitleIn 0.9s ease both;
 }
 
-.page-hero .lead {
+.gallery-hero .lead {
     animation: galleryTextIn 1s ease 0.15s both;
 }
 
-/* GALLERY SECTION */
+
+/* =====================================================
+   02. GALLERY SECTION
+===================================================== */
+
 .gallery-section {
     position: relative;
+    isolation: isolate;
 }
 
-/* GALLERY FILTER BUTTONS */
+.gallery-heading {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.gallery-heading .lead {
+    max-width: 650px;
+    margin-inline: auto;
+}
+
+
+/* =====================================================
+   03. GALLERY FILTER BUTTONS
+===================================================== */
+
 .gallery-tools {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 12px;
+
     margin: 0 auto 35px;
 }
 
-.filter {
+.gallery-tools .filter {
     position: relative;
+
     padding: 10px 22px;
+
     border: 1px solid var(--line);
     border-radius: 50px;
+
     background: rgba(13, 23, 48, 0.8);
     color: var(--muted);
+
     font: inherit;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
+
     cursor: pointer;
+
     transition:
         color 0.3s ease,
         background 0.3s ease,
@@ -71,42 +105,68 @@
         box-shadow 0.3s ease;
 }
 
-.filter:hover {
+.gallery-tools .filter:hover {
     color: var(--text);
     border-color: var(--blue);
     transform: translateY(-2px);
 }
 
-.filter.active,
-.filter[aria-pressed="true"] {
+.gallery-tools .filter.active,
+.gallery-tools .filter[aria-pressed="true"] {
     color: #07101f;
+
     background: linear-gradient(
         135deg,
         var(--blue),
         #62ceff
     );
+
     border-color: var(--blue);
-    box-shadow: 0 5px 20px rgba(0, 170, 255, 0.2);
+
+    box-shadow:
+        0 5px 20px rgba(0, 170, 255, 0.2);
 }
 
-/* GALLERY GRID */
+.gallery-tools .filter:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   04. GALLERY GRID
+===================================================== */
+
 .gallery-grid {
     display: grid;
+
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+
+    gap: 22px;
     align-items: stretch;
 }
 
-/* GALLERY ITEMS */
+
+/* =====================================================
+   05. GALLERY ITEMS
+===================================================== */
+
 .gallery-item {
     position: relative;
-    min-height: 240px;
+
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+
     overflow: hidden;
     isolation: isolate;
+
     border: 1px solid var(--line);
     border-radius: 18px;
-    background: var(--panel);
+
+    background: var(--surface);
+
     cursor: pointer;
+
     transition:
         transform 0.4s ease,
         border-color 0.4s ease,
@@ -115,45 +175,125 @@
 
 .gallery-item:hover {
     transform: translateY(-6px);
-    border-color: rgba(0, 170, 255, 0.5);
+
+    border-color: rgba(0, 170, 255, 0.55);
+
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.3),
         0 0 25px rgba(0, 170, 255, 0.12);
 }
 
+
+/* Gallery Images */
+
 .gallery-item img {
     display: block;
+
     width: 100%;
     height: 100%;
-    min-height: 240px;
+
     object-fit: cover;
+    object-position: center;
+
     transition:
         transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
         filter 0.5s ease;
 }
 
 .gallery-item:hover img {
-    transform: scale(1.09);
+    transform: scale(1.08);
     filter: brightness(0.78);
 }
 
-/* GALLERY IMAGE LABEL */
-.glabel {
+
+/* Gallery Videos */
+
+.gallery-item video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #050b18;
+}
+
+
+/* Video Play Indicator */
+
+.gallery-item.video-item::after {
+    content: "▶";
+
     position: absolute;
-    inset: auto 0 0;
+    top: 50%;
+    left: 50%;
+
     z-index: 2;
-    padding: 35px 18px 18px;
+
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    padding-left: 4px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+
     color: #fff;
+    background: rgba(5, 12, 30, 0.65);
+
+    font-size: 1.25rem;
+
+    transform: translate(-50%, -50%);
+
+    backdrop-filter: blur(8px);
+
+    pointer-events: none;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.gallery-item.video-item:hover::after {
+    background: var(--blue);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+/* =====================================================
+   06. GALLERY IMAGE LABEL
+===================================================== */
+
+.gallery-item .glabel {
+    position: absolute;
+
+    inset: auto 0 0;
+
+    z-index: 3;
+
+    padding: 40px 18px 18px;
+
+    color: #fff;
+
     font-size: 0.95rem;
     font-weight: 700;
+
     background: linear-gradient(
         to top,
-        rgba(3, 8, 20, 0.95),
-        rgba(3, 8, 20, 0.5),
+        rgba(3, 8, 20, 0.96),
+        rgba(3, 8, 20, 0.55),
         transparent
     );
+
     opacity: 0;
+
     transform: translateY(10px);
+
     transition:
         opacity 0.35s ease,
         transform 0.35s ease;
@@ -164,20 +304,40 @@
     transform: translateY(0);
 }
 
-/* LIGHTBOX */
+
+/* =====================================================
+   07. FILTER TRANSITION
+===================================================== */
+
+.gallery-item[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================
+   08. LIGHTBOX
+===================================================== */
+
 .lightbox {
     position: fixed;
     inset: 0;
+
     z-index: 9999;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 30px;
+
     background: rgba(2, 6, 18, 0.96);
+
     backdrop-filter: blur(14px);
+
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+
     transition:
         opacity 0.35s ease,
         visibility 0.35s ease;
@@ -191,33 +351,76 @@
     pointer-events: auto;
 }
 
+
+/* Lightbox Image */
+
 .lightbox img {
     display: block;
+
     max-width: min(100%, 1100px);
     max-height: 85vh;
+
     width: auto;
     height: auto;
+
     object-fit: contain;
+
     border-radius: 12px;
+
     border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.5);
+
     animation: lightboxImageIn 0.4s ease both;
 }
 
-/* LIGHTBOX BUTTONS */
+
+/* Lightbox Video */
+
+.lightbox video {
+    display: block;
+
+    max-width: min(100%, 1100px);
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    border-radius: 12px;
+
+    background: #000;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =====================================================
+   09. LIGHTBOX BUTTONS
+===================================================== */
+
 .lightbox button {
     position: absolute;
-    z-index: 3;
+
+    z-index: 5;
+
     display: grid;
     place-items: center;
+
     width: 46px;
     height: 46px;
+
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
+
     color: #fff;
     background: rgba(255, 255, 255, 0.1);
+
     font-size: 1.4rem;
+
     cursor: pointer;
+
     transition:
         background 0.3s ease,
         color 0.3s ease,
@@ -227,8 +430,15 @@
 .lightbox button:hover {
     color: var(--bg);
     background: var(--gold);
-    transform: scale(1.08);
 }
+
+.lightbox button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+
+/* Close Button */
 
 .lightbox .lightbox-close,
 .lightbox .close {
@@ -236,26 +446,52 @@
     right: 25px;
 }
 
+
+/* Previous Button */
+
 .lightbox .lightbox-prev,
 .lightbox .prev {
-    left: 25px;
     top: 50%;
+    left: 25px;
+
     transform: translateY(-50%);
 }
+
+.lightbox .lightbox-prev:hover,
+.lightbox .prev:hover {
+    transform: translateY(-50%) scale(1.08);
+}
+
+
+/* Next Button */
 
 .lightbox .lightbox-next,
 .lightbox .next {
-    right: 25px;
     top: 50%;
+    right: 25px;
+
     transform: translateY(-50%);
 }
 
-/* FILTER TRANSITION */
-.gallery-item[hidden] {
-    display: none !important;
+.lightbox .lightbox-next:hover,
+.lightbox .next:hover {
+    transform: translateY(-50%) scale(1.08);
 }
 
-/* GALLERY ANIMATIONS */
+
+/* =====================================================
+   10. GALLERY BOOKING BANNER
+===================================================== */
+
+.gallery-banner {
+    margin-top: 65px;
+}
+
+
+/* =====================================================
+   11. ANIMATIONS
+===================================================== */
+
 @keyframes galleryTitleIn {
     from {
         opacity: 0;
@@ -292,32 +528,33 @@
     }
 }
 
-/* TABLET */
-@media (max-width: 900px) {
+
+/* =====================================================
+   12. TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 18px;
     }
 
-    .gallery-item,
-    .gallery-item img {
-        min-height: 220px;
-    }
-
-    .glabel {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
-/* MOBILE */
+
+/* =====================================================
+   13. MOBILE
+===================================================== */
+
 @media (max-width: 680px) {
-    .page-hero {
+
+    .gallery-hero {
         padding-top: 65px;
         padding-bottom: 55px;
     }
 
-    .page-hero h1 {
+    .gallery-hero h1 {
         font-size: clamp(2.1rem, 9vw, 3rem);
     }
 
@@ -326,7 +563,7 @@
         margin-bottom: 25px;
     }
 
-    .filter {
+    .gallery-tools .filter {
         padding: 9px 16px;
         font-size: 0.82rem;
     }
@@ -336,16 +573,21 @@
         gap: 16px;
     }
 
-    .gallery-item,
-    .gallery-item img {
-        min-height: 230px;
+    .gallery-item {
+        aspect-ratio: 16 / 11;
+    }
+
+    .gallery-item .glabel {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .lightbox {
         padding: 15px;
     }
 
-    .lightbox img {
+    .lightbox img,
+    .lightbox video {
         max-height: 75vh;
     }
 
@@ -369,19 +611,51 @@
         width: 40px;
         height: 40px;
     }
+
+    .gallery-banner {
+        margin-top: 45px;
+    }
+
 }
 
-/* REDUCED MOTION */
+
+/* =====================================================
+   14. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .gallery-tools {
+        gap: 7px;
+    }
+
+    .gallery-tools .filter {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+
+    .gallery-item {
+        border-radius: 14px;
+    }
+
+}
+
+
+/* =====================================================
+   15. REDUCED MOTION
+===================================================== */
+
 @media (prefers-reduced-motion: reduce) {
-    .page-hero h1,
-    .page-hero .lead {
+
+    .gallery-hero h1,
+    .gallery-hero .lead {
         animation: none;
     }
 
     .gallery-item,
     .gallery-item img,
-    .glabel,
-    .filter,
+    .gallery-item .glabel,
+    .gallery-tools .filter,
     .lightbox,
     .lightbox button {
         transition: none;
@@ -390,4 +664,5 @@
     .lightbox img {
         animation: none;
     }
+
 }

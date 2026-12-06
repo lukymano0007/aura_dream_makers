@@ -3,13 +3,18 @@
    AURA DREAM MAKERS
    BOOKING PAGE STYLES
    File: assets/css/booking.css
+   Theme: Electric Blue + Premium Gold
 ===================================================== */
 
-/* BOOKING HERO */
+
+/* =====================================================
+   01. BOOKING HERO
+===================================================== */
+
 .page-hero {
     position: relative;
-    overflow: hidden;
     isolation: isolate;
+    overflow: hidden;
 }
 
 .page-hero::before {
@@ -37,17 +42,21 @@
     animation: bookingTextIn 1s ease 0.15s both;
 }
 
-/* BOOKING SECTION */
-.section {
+
+/* =====================================================
+   02. BOOKING FORM WRAPPER
+===================================================== */
+
+.booking-section {
     position: relative;
 }
 
 .form-wrap {
     position: relative;
+    width: 100%;
     max-width: 900px;
     margin-inline: auto;
     padding: clamp(22px, 4vw, 40px);
-    overflow: hidden;
     border: 1px solid rgba(0, 170, 255, 0.2);
     border-radius: 24px;
     background: linear-gradient(
@@ -74,9 +83,14 @@
         var(--gold),
         transparent
     );
+    pointer-events: none;
 }
 
-/* FORM GRID */
+
+/* =====================================================
+   03. FORM GRID
+===================================================== */
+
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -84,6 +98,9 @@
 }
 
 .form-grid .field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
     min-width: 0;
 }
 
@@ -92,17 +109,16 @@
     grid-column: 1 / -1;
 }
 
-/* FIELD LABELS */
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
+
+/* =====================================================
+   04. LABELS
+===================================================== */
 
 .field label {
     color: var(--text);
     font-size: 0.9rem;
     font-weight: 600;
+    line-height: 1.5;
 }
 
 .field label span,
@@ -110,11 +126,17 @@
     color: var(--gold);
 }
 
-/* INPUTS */
-.field input,
+
+/* =====================================================
+   05. INPUTS / SELECT / TEXTAREA
+===================================================== */
+
+.field input:not([type="file"]),
 .field select,
 .field textarea {
+    display: block;
     width: 100%;
+    min-width: 0;
     min-height: 48px;
     padding: 13px 15px;
     border: 1px solid rgba(120, 180, 255, 0.2);
@@ -133,6 +155,7 @@
 .field textarea {
     min-height: 125px;
     resize: vertical;
+    line-height: 1.7;
 }
 
 .field input::placeholder,
@@ -146,7 +169,7 @@
 
 .field select option {
     color: var(--text);
-    background: var(--panel);
+    background: var(--surface);
 }
 
 .field input:focus,
@@ -157,8 +180,28 @@
     box-shadow: 0 0 0 4px rgba(0, 170, 255, 0.1);
 }
 
-/* FILE UPLOAD */
+
+/* =====================================================
+   06. INPUT VALIDATION
+===================================================== */
+
+.field input:invalid:not(:placeholder-shown),
+.field textarea:invalid:not(:placeholder-shown) {
+    border-color: rgba(255, 100, 100, 0.65);
+}
+
+.field input:focus:invalid,
+.field textarea:focus:invalid {
+    box-shadow: 0 0 0 3px rgba(255, 100, 100, 0.1);
+}
+
+
+/* =====================================================
+   07. FILE UPLOAD
+===================================================== */
+
 .field input[type="file"] {
+    width: 100%;
     min-height: auto;
     padding: 12px;
     cursor: pointer;
@@ -180,7 +223,11 @@
     cursor: pointer;
 }
 
-/* CHECKBOX */
+
+/* =====================================================
+   08. CHECKBOX
+===================================================== */
+
 .field input[type="checkbox"] {
     width: 18px;
     min-height: 18px;
@@ -188,10 +235,18 @@
     cursor: pointer;
 }
 
-/* FORM BUTTON */
-.form-wrap button[type="submit"],
-.form-wrap input[type="submit"] {
-    min-height: 48px;
+
+/* =====================================================
+   09. SUBMIT BUTTON
+===================================================== */
+
+.form-wrap button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    min-height: 50px;
     padding: 13px 25px;
     border: 0;
     border-radius: 12px;
@@ -209,13 +264,21 @@
         box-shadow 0.3s ease;
 }
 
-.form-wrap button[type="submit"]:hover,
-.form-wrap input[type="submit"]:hover {
+.form-wrap button[type="submit"]:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 28px rgba(0, 170, 255, 0.25);
 }
 
-/* CAMERA BOX */
+.form-wrap button[type="submit"]:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   10. CAMERA BOX
+===================================================== */
+
 .camera-box {
     position: relative;
     display: flex;
@@ -223,6 +286,7 @@
     align-items: center;
     justify-content: center;
     gap: 15px;
+    width: 100%;
     min-height: 300px;
     padding: 18px;
     overflow: hidden;
@@ -242,12 +306,15 @@
 
 .camera-box:hover {
     border-color: var(--gold);
-    background-color: rgba(0, 170, 255, 0.04);
 }
 
-/* CAMERA PREVIEW */
+
+/* =====================================================
+   11. CAMERA VIDEO PREVIEW
+===================================================== */
+
 #cameraPreview {
-    display: block;
+    display: none;
     width: 100%;
     max-height: 420px;
     border-radius: 12px;
@@ -255,13 +322,18 @@
     object-fit: cover;
 }
 
-/* CAMERA PLACEHOLDER */
+
+/* =====================================================
+   12. CAMERA PLACEHOLDER
+===================================================== */
+
 #cameraPlaceholder {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 12px;
+    width: 100%;
     min-height: 220px;
     color: var(--muted);
     text-align: center;
@@ -279,9 +351,13 @@
     font-size: 2rem;
 }
 
-/* CAPTURED IMAGE */
+
+/* =====================================================
+   13. CAPTURED / UPLOADED IMAGE
+===================================================== */
+
 #capturedImage {
-    display: block;
+    display: none;
     width: 100%;
     max-height: 420px;
     border-radius: 12px;
@@ -289,23 +365,36 @@
     background: #020617;
 }
 
-/* CANVAS */
+
+/* =====================================================
+   14. CAPTURE CANVAS
+===================================================== */
+
 #captureCanvas {
     display: none;
     max-width: 100%;
     height: auto;
 }
 
-/* CAMERA ACTIONS */
+
+/* =====================================================
+   15. CAMERA ACTION BUTTONS
+===================================================== */
+
 .camera-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 12px;
     width: 100%;
 }
 
-.camera-actions button {
+.camera-actions button,
+.camera-actions label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
     padding: 11px 18px;
     border: 1px solid rgba(0, 170, 255, 0.3);
@@ -315,6 +404,7 @@
     font: inherit;
     font-size: 0.88rem;
     font-weight: 700;
+    text-align: center;
     cursor: pointer;
     transition:
         transform 0.3s ease,
@@ -322,7 +412,8 @@
         border-color 0.3s ease;
 }
 
-.camera-actions button:hover {
+.camera-actions button:hover,
+.camera-actions label:hover {
     transform: translateY(-2px);
     border-color: var(--blue);
     background: rgba(0, 170, 255, 0.2);
@@ -334,30 +425,31 @@
     transform: none;
 }
 
-/* PHOTO UPLOAD PREVIEW */
-#photoUpload {
-    cursor: pointer;
+.camera-actions button:focus-visible,
+.camera-actions label:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
 
-#photoPreview,
-#uploadPreview {
-    display: block;
-    max-width: 100%;
-    max-height: 350px;
-    margin: 15px auto 0;
-    border-radius: 14px;
-    object-fit: contain;
-}
 
-/* CAMERA NOTE */
+/* =====================================================
+   16. CAMERA INFORMATION
+===================================================== */
+
 .preview-note {
+    width: 100%;
+    margin: 0;
     color: var(--muted);
     font-size: 0.82rem;
     line-height: 1.7;
     text-align: center;
 }
 
-/* FORM STATUS / MESSAGE */
+
+/* =====================================================
+   17. FORM STATUS
+===================================================== */
+
 .form-message,
 #formMessage {
     margin-top: 15px;
@@ -366,7 +458,11 @@
     line-height: 1.7;
 }
 
-/* ANIMATIONS */
+
+/* =====================================================
+   18. ANIMATIONS
+===================================================== */
+
 @keyframes bookingTitleIn {
     from {
         opacity: 0;
@@ -391,8 +487,13 @@
     }
 }
 
-/* TABLET */
+
+/* =====================================================
+   19. TABLET
+===================================================== */
+
 @media (max-width: 900px) {
+
     .form-wrap {
         max-width: 100%;
     }
@@ -400,10 +501,21 @@
     .camera-box {
         min-height: 260px;
     }
+
+    #cameraPreview,
+    #capturedImage {
+        max-height: 360px;
+    }
+
 }
 
-/* MOBILE */
+
+/* =====================================================
+   20. MOBILE
+===================================================== */
+
 @media (max-width: 680px) {
+
     .page-hero {
         padding-top: 65px;
         padding-bottom: 55px;
@@ -419,7 +531,7 @@
     }
 
     .form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
     }
 
@@ -440,20 +552,50 @@
 
     .camera-actions {
         flex-direction: column;
+        align-items: stretch;
     }
 
-    .camera-actions button {
+    .camera-actions button,
+    .camera-actions label {
         width: 100%;
     }
 
-    .form-wrap button[type="submit"],
-    .form-wrap input[type="submit"] {
+    .form-wrap button[type="submit"] {
         width: 100%;
     }
+
 }
 
-/* REDUCED MOTION */
+
+/* =====================================================
+   21. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .form-wrap {
+        padding: 18px 12px;
+    }
+
+    .camera-box {
+        padding: 10px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        font-size: 0.88rem;
+    }
+
+}
+
+
+/* =====================================================
+   22. REDUCED MOTION
+===================================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
     .page-hero h1,
     .page-hero .lead {
         animation: none;
@@ -464,7 +606,9 @@
     .field textarea,
     .camera-box,
     .camera-actions button,
+    .camera-actions label,
     .form-wrap button[type="submit"] {
         transition: none;
     }
+
 }

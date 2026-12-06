@@ -3,15 +3,9 @@
 <html lang="en">
 
 <head>
-
-    <!-- =====================================
-         BASIC META
-    ====================================== -->
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO META -->
     <meta name="description"
         content="Book your event with Aura Dream Makers. Share your event requirements, select your budget, upload inspiration photos and send your booking enquiry through WhatsApp.">
 
@@ -21,14 +15,9 @@
     <meta name="author" content="Aura Dream Makers">
     <meta name="theme-color" content="#071b32">
 
-    <!-- PAGE TITLE -->
     <title>Book Your Event | Aura Dream Makers</title>
 
-
-    <!-- =====================================
-         GOOGLE FONTS
-    ====================================== -->
-
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -36,74 +25,42 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-
-    <!-- =====================================
-         MAIN STYLESHEET
-    ====================================== -->
-
+    <!-- Global CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <!-- BOOKING PAGE STYLESHEET -->
+    <!-- Booking Page CSS -->
     <link rel="stylesheet" href="assets/css/booking.css">
 
-
-    <!-- =====================================
-         CONFIGURATION
-    ====================================== -->
-
+    <!-- Configuration -->
     <script defer src="assets/js/config.js"></script>
 
-    <!-- MAIN JAVASCRIPT -->
+    <!-- Main JavaScript -->
     <script defer src="assets/js/site.js"></script>
-
 </head>
-
 
 <body class="page-enter">
 
-
-    <!-- =====================================
-         MAIN CONTENT
-    ====================================== -->
-
     <main>
 
-
-        <!-- =====================================
-             BOOKING HERO SECTION
-        ====================================== -->
-
+        <!-- BOOKING HERO -->
         <section class="page-hero">
-
             <div class="container">
 
-
-                <!-- BREADCRUMB -->
                 <nav class="crumb" aria-label="Breadcrumb">
-
                     <a href="index.html">HOME</a>
-
                     <span aria-hidden="true">/</span>
-
                     <span aria-current="page">BOOKING</span>
-
                 </nav>
 
-
-                <!-- EYEBROW -->
                 <div class="eyebrow">
                     TELL US WHAT YOU'RE PLANNING
                 </div>
 
-
-                <!-- HEADING -->
                 <h1>
                     Let's make your<br>
                     <em>event happen.</em>
                 </h1>
 
-
-                <!-- DESCRIPTION -->
                 <p class="lead">
                     Share your event requirements. Our team can
                     follow up with creative ideas, availability
@@ -111,32 +68,19 @@
                 </p>
 
             </div>
-
         </section>
 
-
-
-        <!-- =====================================
-             BOOKING FORM SECTION
-        ====================================== -->
-
+        <!-- BOOKING FORM -->
         <section class="section booking-section">
-
             <div class="container">
 
-
-                <!-- BOOKING FORM -->
                 <form class="form-wrap" id="bookingForm">
 
                     <div class="form-grid">
 
-
                         <!-- NAME -->
                         <div class="field">
-
-                            <label for="bookingName">
-                                Your Name *
-                            </label>
+                            <label for="bookingName">Your Name *</label>
 
                             <input
                                 type="text"
@@ -144,148 +88,84 @@
                                 name="name"
                                 placeholder="Enter your full name"
                                 autocomplete="name"
-                                required
-                            >
-
+                                maxlength="80"
+                                required>
                         </div>
-
-
 
                         <!-- PHONE -->
                         <div class="field">
-
-                            <label for="bookingPhone">
-                                Phone / WhatsApp *
-                            </label>
+                            <label for="bookingPhone">Phone / WhatsApp *</label>
 
                             <input
                                 type="tel"
                                 id="bookingPhone"
                                 name="phone"
-                                placeholder="+91"
+                                placeholder="Enter 10-digit mobile number"
                                 autocomplete="tel"
-                                required
-                            >
-
+                                inputmode="numeric"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                required>
                         </div>
-
-
 
                         <!-- EVENT TYPE -->
                         <div class="field">
+                            <label for="eventType">Event Type *</label>
 
-                            <label for="eventType">
-                                Event Type *
-                            </label>
-
-                            <select
-                                id="eventType"
-                                name="event"
-                                required
-                            >
-
-                                <option value="">
-                                    Choose your event
-                                </option>
-
-                                <option>Wedding / Reception</option>
-
-                                <option>Birthday / Family Function</option>
-
-                                <option>Corporate / Brand Event</option>
-
-                                <option>Concert / DJ / Cultural Show</option>
-
-                                <option>Private Party</option>
-
-                                <option>Temple / Community Function</option>
-
-                                <option>Other</option>
-
+                            <select id="eventType" name="event" required>
+                                <option value="">Choose your event</option>
+                                <option value="Wedding / Reception">Wedding / Reception</option>
+                                <option value="Birthday / Family Function">Birthday / Family Function</option>
+                                <option value="Corporate / Brand Event">Corporate / Brand Event</option>
+                                <option value="Concert / DJ / Cultural Show">Concert / DJ / Cultural Show</option>
+                                <option value="Private Party">Private Party</option>
+                                <option value="Temple / Community Function">Temple / Community Function</option>
+                                <option value="Other">Other</option>
                             </select>
-
                         </div>
-
-
 
                         <!-- EVENT DATE -->
                         <div class="field">
-
-                            <label for="eventDate">
-                                Event Date
-                            </label>
+                            <label for="eventDate">Event Date</label>
 
                             <input
                                 type="date"
                                 id="eventDate"
-                                name="date"
-                            >
-
+                                name="date">
                         </div>
-
-
 
                         <!-- GUEST COUNT -->
                         <div class="field">
-
-                            <label for="guestCount">
-                                Expected Guests
-                            </label>
+                            <label for="guestCount">Expected Guests</label>
 
                             <input
                                 type="number"
                                 id="guestCount"
                                 name="guests"
                                 min="1"
-                                placeholder="Approximate guest count"
-                            >
-
+                                max="100000"
+                                placeholder="Approximate guest count">
                         </div>
-
-
 
                         <!-- BUDGET -->
                         <div class="field">
+                            <label for="eventBudget">Approximate Budget</label>
 
-                            <label for="eventBudget">
-                                Approximate Budget
-                            </label>
-
-                            <select
-                                id="eventBudget"
-                                name="budget"
-                            >
-
-                                <option value="">
-                                    Select budget range
-                                </option>
-
-                                <option>Below ₹50,000</option>
-
-                                <option>₹50,000 – ₹1 lakh</option>
-
-                                <option>₹1 lakh – ₹3 lakh</option>
-
-                                <option>₹3 lakh – ₹5 lakh</option>
-
-                                <option>₹5 lakh – ₹10 lakh</option>
-
-                                <option>₹10 lakh+</option>
-
-                                <option>Need guidance</option>
-
+                            <select id="eventBudget" name="budget">
+                                <option value="">Select budget range</option>
+                                <option value="Below ₹50,000">Below ₹50,000</option>
+                                <option value="₹50,000 – ₹1 lakh">₹50,000 – ₹1 lakh</option>
+                                <option value="₹1 lakh – ₹3 lakh">₹1 lakh – ₹3 lakh</option>
+                                <option value="₹3 lakh – ₹5 lakh">₹3 lakh – ₹5 lakh</option>
+                                <option value="₹5 lakh – ₹10 lakh">₹5 lakh – ₹10 lakh</option>
+                                <option value="₹10 lakh+">₹10 lakh+</option>
+                                <option value="Need guidance">Need guidance</option>
                             </select>
-
                         </div>
-
-
 
                         <!-- LOCATION -->
                         <div class="field full">
-
-                            <label for="eventLocation">
-                                Venue / Event Location
-                            </label>
+                            <label for="eventLocation">Venue / Event Location</label>
 
                             <input
                                 type="text"
@@ -293,195 +173,126 @@
                                 name="location"
                                 placeholder="Enter city, venue or address"
                                 autocomplete="street-address"
-                            >
-
+                                maxlength="200">
                         </div>
 
-
-
-                        <!-- =====================================
-                             CAMERA & PHOTO UPLOAD
-                        ====================================== -->
-
+                        <!-- CAMERA & PHOTO UPLOAD -->
                         <div class="field full">
-
-                            <label>
-                                Capture or Upload an Inspiration Photo
-                                (Optional)
+                            <label for="photoUpload">
+                                Capture or Upload an Inspiration Photo (Optional)
                             </label>
-
 
                             <div class="camera-box">
 
-
-                                <!-- CAMERA PREVIEW -->
                                 <video
                                     id="cameraPreview"
                                     autoplay
                                     playsinline
-                                    style="display: none;"
-                                    aria-label="Live camera preview"
-                                ></video>
+                                    style="display:none;"
+                                    aria-label="Live camera preview">
+                                </video>
 
-
-                                <!-- DEFAULT PREVIEW -->
                                 <div
                                     id="cameraPlaceholder"
-                                    class="preview-note"
-                                >
-
+                                    class="preview-note">
                                     Camera preview appears here
                                     after you allow access.
-
                                 </div>
 
+                                <canvas id="captureCanvas" hidden></canvas>
 
-                                <!-- CAPTURE CANVAS -->
-                                <canvas
-                                    id="captureCanvas"
-                                    hidden
-                                ></canvas>
-
-
-                                <!-- CAPTURED / UPLOADED IMAGE -->
                                 <img
                                     id="capturedImage"
                                     alt="Captured or uploaded event inspiration preview"
-                                    style="display: none;"
-                                >
+                                    style="display:none;">
 
-
-                                <!-- CAMERA ACTIONS -->
                                 <div class="camera-actions">
-
 
                                     <button
                                         class="btn ghost"
                                         type="button"
-                                        id="startCamera"
-                                    >
+                                        id="startCamera">
                                         OPEN CAMERA
                                     </button>
-
 
                                     <button
                                         class="btn"
                                         type="button"
                                         id="capturePhoto"
-                                    >
+                                        disabled>
                                         CAPTURE PHOTO
                                     </button>
-
 
                                     <button
                                         class="btn ghost"
                                         type="button"
                                         id="retakePhoto"
-                                        style="display: none;"
-                                    >
+                                        style="display:none;">
                                         RETAKE PHOTO
                                     </button>
 
-
                                     <label
                                         class="btn ghost"
-                                        for="photoUpload"
-                                    >
+                                        for="photoUpload">
                                         UPLOAD PHOTO
                                     </label>
-
 
                                     <input
                                         type="file"
                                         id="photoUpload"
                                         name="photo"
                                         accept="image/*"
-                                        hidden
-                                    >
+                                        hidden>
 
                                 </div>
 
-
-                                <!-- CAMERA INFORMATION -->
                                 <p class="preview-note">
-
                                     Camera access requires HTTPS or localhost.
                                     Your selected photo can be previewed here.
                                     It is not automatically attached to WhatsApp;
                                     attach it separately when sending your enquiry.
-
                                 </p>
 
                             </div>
-
                         </div>
 
-
-
-                        <!-- =====================================
-                             EVENT REQUIREMENTS
-                        ====================================== -->
-
+                        <!-- REQUIREMENTS -->
                         <div class="field full">
-
-                            <label for="eventMessage">
-                                Event Requirements *
-                            </label>
+                            <label for="eventMessage">Event Requirements *</label>
 
                             <textarea
                                 id="eventMessage"
                                 name="message"
                                 rows="6"
+                                maxlength="2000"
                                 placeholder="Describe your event requirements, decoration, stage setup, sound, lighting, catering, photography, entertainment or any special requests..."
-                                required
-                            ></textarea>
-
+                                required></textarea>
                         </div>
 
-
-
-                        <!-- =====================================
-                             SUBMIT BOOKING
-                        ====================================== -->
-
+                        <!-- SUBMIT -->
                         <div class="field full">
 
-
-                            <button
-                                class="btn"
-                                type="submit"
-                            >
-
+                            <button class="btn" type="submit">
                                 SEND EVENT ENQUIRY VIA WHATSAPP
-
                                 <span aria-hidden="true">↗</span>
-
                             </button>
 
-
                             <p class="preview-note">
-
                                 Your booking details will be prepared
                                 as a WhatsApp message. Review your
                                 enquiry before sending.
-
                             </p>
 
                         </div>
-
 
                     </div>
 
                 </form>
 
             </div>
-
         </section>
-
 
     </main>
 
-
 </body>
-
 </html>

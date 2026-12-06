@@ -3,7 +3,6 @@
 <html lang="en">
 
 <head>
-
     <!-- Basic Meta -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,31 +23,36 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Global + Gallery CSS -->
+    <!-- Global CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Gallery CSS -->
     <link rel="stylesheet" href="assets/css/gallery.css">
 
-    <!-- Configuration + Main JavaScript -->
+    <!-- JavaScript -->
     <script defer src="assets/js/config.js"></script>
     <script defer src="assets/js/site.js"></script>
-
 </head>
 
 <body class="page-enter">
 
     <main>
 
-        <!-- GALLERY HERO -->
+        <!-- =========================================
+             GALLERY HERO
+        ========================================== -->
+
         <section class="page-hero gallery-hero">
 
             <div class="container">
 
                 <nav class="crumb" aria-label="Breadcrumb">
                     <a href="index.html">HOME</a>
-                    <span>/</span>
+                    <span aria-hidden="true">/</span>
                     <span aria-current="page">GALLERY</span>
                 </nav>
 
@@ -65,7 +69,7 @@
                     Explore our event inspiration across weddings,
                     stage productions, birthdays, corporate events
                     and video highlights. Discover creative ideas
-                    and replace demo media with your own event work.
+                    and unforgettable experiences.
                 </p>
 
             </div>
@@ -73,15 +77,21 @@
         </section>
 
 
-        <!-- GALLERY CONTENT -->
+        <!-- =========================================
+             GALLERY CONTENT
+        ========================================== -->
+
         <section class="section gallery-section">
 
             <div class="container">
 
-                <!-- SECTION INTRO -->
+                <!-- Section Heading -->
+
                 <div class="section-head gallery-heading">
 
-                    <div class="eyebrow">CAPTURED EXPERIENCES</div>
+                    <div class="eyebrow">
+                        CAPTURED EXPERIENCES
+                    </div>
 
                     <h2>
                         Moments that tell <em>stories.</em>
@@ -95,19 +105,18 @@
                 </div>
 
 
-                <!-- GALLERY FILTERS -->
+                <!-- Gallery Filters -->
+
                 <div
                     class="gallery-tools"
                     role="group"
-                    aria-label="Filter gallery by category"
-                >
+                    aria-label="Filter gallery by category">
 
                     <button
                         type="button"
                         class="filter active"
                         data-filter="all"
-                        aria-pressed="true"
-                    >
+                        aria-pressed="true">
                         All
                     </button>
 
@@ -115,8 +124,7 @@
                         type="button"
                         class="filter"
                         data-filter="wedding"
-                        aria-pressed="false"
-                    >
+                        aria-pressed="false">
                         Wedding
                     </button>
 
@@ -124,8 +132,7 @@
                         type="button"
                         class="filter"
                         data-filter="birthday"
-                        aria-pressed="false"
-                    >
+                        aria-pressed="false">
                         Birthday
                     </button>
 
@@ -133,8 +140,7 @@
                         type="button"
                         class="filter"
                         data-filter="corporate"
-                        aria-pressed="false"
-                    >
+                        aria-pressed="false">
                         Corporate
                     </button>
 
@@ -142,8 +148,7 @@
                         type="button"
                         class="filter"
                         data-filter="concert"
-                        aria-pressed="false"
-                    >
+                        aria-pressed="false">
                         Concert
                     </button>
 
@@ -151,40 +156,44 @@
                         type="button"
                         class="filter"
                         data-filter="video"
-                        aria-pressed="false"
-                    >
+                        aria-pressed="false">
                         Video
                     </button>
 
                 </div>
 
 
-                <!-- DYNAMIC GALLERY GRID -->
+                <!-- Dynamic Gallery Grid -->
+
                 <div
                     class="gallery-grid"
                     id="galleryGrid"
                     aria-live="polite"
-                    aria-label="Event gallery"
-                >
-                    <!--
-                        Gallery items are dynamically loaded
-                        through assets/js/site.js
-                    -->
+                    aria-label="Event gallery">
+
+                    <!-- Gallery items are loaded through site.js -->
+
                 </div>
 
+                <noscript>
+                    <p class="gallery-fallback">
+                        Please enable JavaScript to explore our event gallery.
+                    </p>
+                </noscript>
 
-                <!-- BOOKING CTA -->
+
+                <!-- Booking CTA -->
+
                 <div class="banner gallery-banner reveal">
 
-                    <div>
+                    <div class="gallery-banner-content">
 
                         <div class="eyebrow">
                             YOUR EVENT COULD BE NEXT
                         </div>
 
                         <h2>
-                            Let's create a
-                            <em>showstopper.</em>
+                            Let's create a <em>showstopper.</em>
                         </h2>
 
                         <p>
@@ -208,4 +217,5 @@
     </main>
 
 </body>
+
 </html>
