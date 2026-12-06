@@ -1,23 +1,32 @@
 
 /* =========================================================
    AURA DREAM MAKERS
-   FINAL WEBSITE JAVASCRIPT
+   FINAL PROFESSIONAL WEBSITE JAVASCRIPT
    File: assets/js/site.js
 
-   Features:
-   1. Dynamic Header & Footer
-   2. Responsive Mobile Navigation
-   3. Header Scroll Effect
-   4. Scroll Reveal Animations
-   5. Gallery Filters
-   6. Image & Video Lightbox
-   7. Camera Capture & Retake
-   8. Photo Upload Preview
-   9. WhatsApp Booking Enquiry
-   10. Contact Email Enquiry
-   11. Website Share
-   12. 3D Card Hover Effects
-   13. Dynamic Contact Details
+   FEATURES
+   01. Configuration
+   02. Dynamic Navigation
+   03. Dynamic Header
+   04. Dynamic Footer
+   05. Responsive Mobile Menu
+   06. Header Scroll Effect
+   07. Floating WhatsApp Button
+   08. Website Share
+   09. Toast Notifications
+   10. Scroll Reveal Animations
+   11. 3D Card Hover Effects
+   12. Gallery Data
+   13. Gallery Filters
+   14. Image & Video Lightbox
+   15. Camera Capture
+   16. Camera Retake
+   17. Photo Upload Preview
+   18. Booking Form - WhatsApp
+   19. Contact Form - Email
+   20. Dynamic Contact Details
+   21. Resource Cleanup
+   22. Website Initialization
 ========================================================= */
 
 (() => {
@@ -36,39 +45,71 @@
     const whatsappNumber = String(cfg.whatsappNumber || "")
         .replace(/\D/g, "");
 
-    const email = cfg.email || "";
-    const phone = cfg.phone || "";
-    const instagram = cfg.instagram || "#";
+    const email = String(cfg.email || "").trim();
+    const phone = String(cfg.phone || "").trim();
     const locationName = cfg.location || "Tamil Nadu, India";
+
+    const instagram = String(cfg.instagram || "").trim();
 
     const currentPage =
         window.location.pathname.split("/").pop() || "index.html";
 
 
-    /* Escape values before inserting configuration into HTML. */
+    /* =====================================================
+       02. HELPER FUNCTIONS
+    ===================================================== */
 
     function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, character => ({
+
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#39;"
         })[character]);
+
     }
+
+
+    function safeExternalURL(value) {
+
+        try {
+
+            const url = new URL(value);
+
+            if (url.protocol === "https:" || url.protocol === "http:") {
+                return url.href;
+            }
+
+        } catch (error) {
+            // Invalid URL.
+        }
+
+        return "#";
+
+    }
+
+
+    function getSafeInstagram() {
+
+        return safeExternalURL(instagram);
+
+    }
+
 
     const safeStudioName = escapeHTML(studioName);
     const safeTagline = escapeHTML(tagline);
     const safePhone = escapeHTML(phone);
     const safeEmail = escapeHTML(email);
     const safeLocation = escapeHTML(locationName);
-    const safeInstagram = escapeHTML(instagram);
+    const safeInstagram = escapeHTML(getSafeInstagram());
 
     const phoneLink = phone.replace(/[^\d+]/g, "");
 
 
     /* =====================================================
-       02. NAVIGATION ITEMS
+       03. NAVIGATION ITEMS
     ===================================================== */
 
     const navItems = [
@@ -85,7 +126,7 @@
 
 
     /* =====================================================
-       03. DYNAMIC HEADER
+       04. DYNAMIC HEADER
     ===================================================== */
 
     const header = `
@@ -114,20 +155,29 @@
                     aria-label="Main navigation"
                 >
 
-                    ${navItems.map(([name, url]) => `
-                        <a
-                            href="${url}"
-                            class="${currentPage === url ? "active" : ""}"
-                            ${currentPage === url ? 'aria-current="page"' : ""}
-                        >
-                            ${name}
-                        </a>
-                    `).join("")}
+                    ${navItems.map(([name, url]) => {
+
+                        const isActive = currentPage === url;
+
+                        return `
+                            <a
+                                href="${url}"
+                                class="${isActive ? "active" : ""}"
+                                ${isActive ? 'aria-current="page"' : ""}
+                            >
+                                ${name}
+                            </a>
+                        `;
+
+                    }).join("")}
 
                 </nav>
 
 
-                <a class="btn header-booking-btn" href="booking.html">
+                <a
+                    class="btn header-booking-btn"
+                    href="booking.html"
+                >
                     PLAN YOUR EVENT ↗
                 </a>
 
@@ -148,11 +198,14 @@
         </header>
     `;
 
-    document.body.insertAdjacentHTML("afterbegin", header);
+
+    if (!document.querySelector(".topbar")) {
+        document.body.insertAdjacentHTML("afterbegin", header);
+    }
 
 
     /* =====================================================
-       04. DYNAMIC FOOTER
+       05. DYNAMIC FOOTER
     ===================================================== */
 
     const footer = `
@@ -172,6 +225,7 @@
                             <img
                                 src="assets/aura-dream-makers-logo.png"
                                 alt="${safeStudioName} logo"
+                                loading="lazy"
                             >
 
                             <span>
@@ -194,6 +248,7 @@
                                 href="${safeInstagram}"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Visit Instagram"
                             >
                                 Instagram ↗
                             </a>
@@ -229,13 +284,13 @@
                         <h4>Get in touch</h4>
 
                         <p>
-                            <a href="tel:${escapeHTML(phoneLink)}">
+                            <a href="${phoneLink ? `tel:${escapeHTML(phoneLink)}` : "#"}">
                                 ${safePhone || "Contact us"}
                             </a>
                         </p>
 
                         <p>
-                            <a href="mailto:${safeEmail}">
+                            <a href="${email ? `mailto:${encodeURIComponent(email)}` : "#"}">
                                 ${safeEmail || "Email us"}
                             </a>
                         </p>
@@ -273,31 +328,96 @@
         </footer>
     `;
 
-    document.body.insertAdjacentHTML("beforeend", footer);
 
-    const yearElement = document.getElementById("year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+    if (!document.querySelector(".footer")) {
+        document.body.insertAdjacentHTML("beforeend", footer);
     }
 
 
     /* =====================================================
-       05. MOBILE NAVIGATION
+       06. CURRENT YEAR
+    ===================================================== */
+
+    function updateYear() {
+
+        const yearElement = document.getElementById("year");
+
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+    }
+
+    updateYear();
+
+
+    /* =====================================================
+       07. TOAST NOTIFICATIONS
+    ===================================================== */
+
+    if (!document.getElementById("toast")) {
+
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            `
+            <div
+                class="toast"
+                id="toast"
+                role="status"
+                aria-live="polite"
+            ></div>
+            `
+        );
+
+    }
+
+
+    let toastTimer;
+
+    function toast(message) {
+
+        const toastElement = document.getElementById("toast");
+
+        if (!toastElement) return;
+
+        toastElement.textContent = message;
+
+        toastElement.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+
+            toastElement.classList.remove("show");
+
+        }, 3000);
+
+    }
+
+
+    /* =====================================================
+       08. MOBILE NAVIGATION
     ===================================================== */
 
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navlinks");
+
 
     function closeMenu() {
 
         if (!menuBtn || !navLinks) return;
 
         navLinks.classList.remove("open");
+
         menuBtn.classList.remove("active");
 
         menuBtn.setAttribute("aria-expanded", "false");
+
         menuBtn.setAttribute("aria-label", "Open menu");
+
+        menuBtn.textContent = "☰";
+
+        document.body.classList.remove("menu-open");
 
     }
 
@@ -320,6 +440,10 @@
             isOpen ? "Close menu" : "Open menu"
         );
 
+        menuBtn.textContent = isOpen ? "×" : "☰";
+
+        document.body.classList.toggle("menu-open", isOpen);
+
     }
 
 
@@ -341,7 +465,9 @@
             !navLinks.contains(event.target) &&
             !menuBtn.contains(event.target)
         ) {
+
             closeMenu();
+
         }
 
     });
@@ -358,7 +484,7 @@
 
     window.addEventListener("resize", () => {
 
-        if (window.innerWidth > 900) {
+        if (window.innerWidth > 1100) {
             closeMenu();
         }
 
@@ -366,19 +492,23 @@
 
 
     /* =====================================================
-       06. HEADER SCROLL EFFECT
+       09. HEADER SCROLL EFFECT
     ===================================================== */
 
     const topbar = document.querySelector(".topbar");
 
+
     function updateHeader() {
 
-        topbar?.classList.toggle(
+        if (!topbar) return;
+
+        topbar.classList.toggle(
             "scrolled",
             window.scrollY > 25
         );
 
     }
+
 
     window.addEventListener("scroll", updateHeader, {
         passive: true
@@ -388,70 +518,71 @@
 
 
     /* =====================================================
-       07. FLOATING BUTTONS & TOAST
+       10. FLOATING WHATSAPP BUTTON
     ===================================================== */
 
+    const whatsappMessage =
+        `Hello ${studioName}! I would like to plan an event.`;
+
     const whatsappURL = whatsappNumber
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-            `Hello ${studioName}! I would like to plan an event.`
-        )}`
+        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
         : "#";
 
-    document.body.insertAdjacentHTML(
-        "beforeend",
-        `
-        <a
-            class="whatsapp-float"
-            href="${whatsappURL}"
-            ${whatsappNumber ? 'target="_blank" rel="noopener noreferrer"' : ""}
-            aria-label="Contact ${safeStudioName} on WhatsApp"
-        >
-            ◉
-        </a>
 
-        <button
-            class="share-btn"
-            type="button"
-            data-share
-            aria-label="Share website"
-        >
-            ↗
-        </button>
+    if (!document.querySelector(".whatsapp-float")) {
 
-        <div
-            class="toast"
-            id="toast"
-            role="status"
-            aria-live="polite"
-        ></div>
-        `
-    );
-
-
-    let toastTimer;
-
-    function toast(message) {
-
-        const toastElement = document.getElementById("toast");
-
-        if (!toastElement) return;
-
-        toastElement.textContent = message;
-        toastElement.classList.add("show");
-
-        clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(() => {
-
-            toastElement.classList.remove("show");
-
-        }, 2800);
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            `
+            <a
+                class="whatsapp-float"
+                href="${whatsappURL}"
+                ${whatsappNumber ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                aria-label="Contact ${safeStudioName} on WhatsApp"
+                ${!whatsappNumber ? 'data-whatsapp-unavailable="true"' : ""}
+            >
+                ◉
+            </a>
+            `
+        );
 
     }
 
 
+    if (!document.querySelector(".share-btn")) {
+
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            `
+            <button
+                class="share-btn"
+                type="button"
+                data-share
+                aria-label="Share website"
+            >
+                ↗
+            </button>
+            `
+        );
+
+    }
+
+
+    document.querySelectorAll("[data-whatsapp-unavailable]").forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            event.preventDefault();
+
+            toast("Please configure the WhatsApp number in config.js.");
+
+        });
+
+    });
+
+
     /* =====================================================
-       08. WEBSITE SHARE
+       11. WEBSITE SHARE
     ===================================================== */
 
     document.querySelectorAll("[data-share]").forEach(button => {
@@ -465,6 +596,7 @@
                 text: "Discover unforgettable events with Aura Dream Makers!",
                 url: window.location.href
             };
+
 
             try {
 
@@ -489,7 +621,11 @@
             } catch (error) {
 
                 if (error.name !== "AbortError") {
+
+                    console.error("Share error:", error);
+
                     toast("Unable to share right now.");
+
                 }
 
             }
@@ -500,11 +636,7 @@
 
 
     /* =====================================================
-       09. SCROLL REVEAL ANIMATIONS
-       
-       Compatible with global style.css:
-       .reveal-hidden
-       .reveal-visible
+       12. SCROLL REVEAL ANIMATIONS
     ===================================================== */
 
     const reduceMotion = window.matchMedia(
@@ -518,14 +650,19 @@
 
         if (!element) return;
 
-        if (reduceMotion || !("IntersectionObserver" in window)) {
+        if (
+            reduceMotion ||
+            !("IntersectionObserver" in window)
+        ) {
 
             element.classList.remove("reveal-hidden");
+
             element.classList.add("reveal-visible");
 
             return;
 
         }
+
 
         if (!revealObserver) {
 
@@ -537,6 +674,7 @@
                         if (entry.isIntersecting) {
 
                             entry.target.classList.remove("reveal-hidden");
+
                             entry.target.classList.add("reveal-visible");
 
                             revealObserver.unobserve(entry.target);
@@ -554,6 +692,7 @@
 
         }
 
+
         element.classList.add("reveal-hidden");
 
         revealObserver.observe(element);
@@ -565,7 +704,7 @@
 
 
     /* =====================================================
-       10. 3D CARD TILT EFFECT
+       13. 3D CARD TILT EFFECT
     ===================================================== */
 
     if (!reduceMotion) {
@@ -608,11 +747,9 @@
 
 
     /* =====================================================
-       11. GALLERY MEDIA DATA
+       14. GALLERY MEDIA DATA
        
-       Confirm that these files exist in:
-       assets/images/
-       assets/videos/
+       Make sure all these files exist.
     ===================================================== */
 
     const galleryItems = [
@@ -646,6 +783,27 @@
         },
 
         {
+            src: "assets/images/theme-decoration.jpg",
+            cat: "decoration",
+            name: "Theme Decoration",
+            type: "image"
+        },
+
+        {
+            src: "assets/images/sound-lighting.jpg",
+            cat: "production",
+            name: "Sound and Lighting",
+            type: "image"
+        },
+
+        {
+            src: "assets/images/photography.jpg",
+            cat: "photography",
+            name: "Event Photography",
+            type: "image"
+        },
+
+        {
             src: "assets/videos/wedding-highlight.mp4",
             poster: "assets/images/wedding.jpg",
             cat: "video",
@@ -673,7 +831,7 @@
 
 
     /* =====================================================
-       12. GALLERY FILTER & RENDER
+       15. GALLERY FILTER & RENDER
     ===================================================== */
 
     function initGallery() {
@@ -681,6 +839,7 @@
         const grid = document.getElementById("galleryGrid");
 
         if (!grid) return;
+
 
         const filterButtons = document.querySelectorAll(".filter");
 
@@ -707,7 +866,7 @@
             }
 
 
-            grid.innerHTML = filteredItems.map((item, index) => {
+            grid.innerHTML = filteredItems.map(item => {
 
                 const imageSource = item.poster || item.src;
 
@@ -715,6 +874,7 @@
                 const safePoster = escapeHTML(item.poster || "");
                 const safeName = escapeHTML(item.name);
                 const safeCategory = escapeHTML(item.cat);
+                const safeImage = escapeHTML(imageSource);
 
                 const isVideo = item.type === "video";
 
@@ -731,7 +891,7 @@
                     >
 
                         <img
-                            src="${escapeHTML(imageSource)}"
+                            src="${safeImage}"
                             alt="${safeName}"
                             loading="lazy"
                             decoding="async"
@@ -771,6 +931,7 @@
                 filterButtons.forEach(item => {
 
                     item.classList.remove("active");
+
                     item.setAttribute("aria-pressed", "false");
 
                 });
@@ -842,16 +1003,18 @@
 
 
     /* =====================================================
-       13. IMAGE & VIDEO LIGHTBOX
+       16. IMAGE & VIDEO LIGHTBOX
     ===================================================== */
 
     let lightbox = null;
+
     let lastFocusedGalleryItem = null;
 
 
     function createLightbox() {
 
         if (lightbox) return lightbox;
+
 
         document.body.insertAdjacentHTML(
             "beforeend",
@@ -875,7 +1038,11 @@
 
                 <div class="lightbox-content">
 
-                    <img src="" alt="" style="display:none">
+                    <img
+                        src=""
+                        alt=""
+                        style="display:none"
+                    >
 
                     <video
                         controls
@@ -902,7 +1069,9 @@
                 event.target === lightbox ||
                 event.target.closest(".lightbox-close")
             ) {
+
                 closeLightbox();
+
             }
 
         });
@@ -924,8 +1093,11 @@
         const box = createLightbox();
 
         const image = box.querySelector("img");
+
         const video = box.querySelector("video");
+
         const caption = box.querySelector("p");
+
 
         lastFocusedGalleryItem = triggerElement;
 
@@ -935,25 +1107,39 @@
         if (type === "video") {
 
             image.style.display = "none";
+
             image.removeAttribute("src");
 
+
             video.style.display = "block";
+
             video.src = src;
-            video.poster = poster || "";
+
+            if (poster) {
+                video.poster = poster;
+            } else {
+                video.removeAttribute("poster");
+            }
 
             video.load();
 
         } else {
 
             video.pause();
+
             video.removeAttribute("src");
+
             video.removeAttribute("poster");
+
             video.load();
 
             video.style.display = "none";
 
+
             image.style.display = "block";
+
             image.src = src;
+
             image.alt = name || "Gallery image";
 
         }
@@ -974,18 +1160,23 @@
 
         const box = document.getElementById("lightbox");
 
-        if (!box) return;
+        if (!box || !box.classList.contains("open")) return;
+
 
         const video = box.querySelector("video");
 
         if (video) {
 
             video.pause();
+
             video.removeAttribute("src");
+
             video.removeAttribute("poster");
+
             video.load();
 
         }
+
 
         box.classList.remove("open");
 
@@ -993,7 +1184,12 @@
 
         document.body.style.overflow = "";
 
-        lastFocusedGalleryItem?.focus();
+
+        if (lastFocusedGalleryItem?.isConnected) {
+
+            lastFocusedGalleryItem.focus();
+
+        }
 
         lastFocusedGalleryItem = null;
 
@@ -1013,25 +1209,41 @@
 
 
     /* =====================================================
-       14. CAMERA ELEMENTS
+       17. CAMERA ELEMENTS
     ===================================================== */
 
     let cameraStream = null;
+
     let uploadedPhotoURL = null;
 
-    const cameraVideo = document.getElementById("cameraPreview");
-    const cameraPlaceholder = document.getElementById("cameraPlaceholder");
-    const capturedImage = document.getElementById("capturedImage");
-    const captureCanvas = document.getElementById("captureCanvas");
 
-    const startCameraButton = document.getElementById("startCamera");
-    const captureButton = document.getElementById("capturePhoto");
-    const retakeButton = document.getElementById("retakePhoto");
-    const photoUpload = document.getElementById("photoUpload");
+    const cameraVideo = document.getElementById("cameraPreview");
+
+    const cameraPlaceholder =
+        document.getElementById("cameraPlaceholder");
+
+    const capturedImage =
+        document.getElementById("capturedImage");
+
+    const captureCanvas =
+        document.getElementById("captureCanvas");
+
+
+    const startCameraButton =
+        document.getElementById("startCamera");
+
+    const captureButton =
+        document.getElementById("capturePhoto");
+
+    const retakeButton =
+        document.getElementById("retakePhoto");
+
+    const photoUpload =
+        document.getElementById("photoUpload");
 
 
     /* =====================================================
-       15. STOP CAMERA
+       18. STOP CAMERA
     ===================================================== */
 
     function stopCamera() {
@@ -1046,15 +1258,18 @@
 
         }
 
+
         if (cameraVideo) {
+
             cameraVideo.srcObject = null;
+
         }
 
     }
 
 
     /* =====================================================
-       16. CLEAR UPLOADED PHOTO
+       19. CLEAR UPLOADED PHOTO
     ===================================================== */
 
     function clearUploadedPhoto() {
@@ -1071,16 +1286,17 @@
 
 
     /* =====================================================
-       17. START CAMERA
+       20. START CAMERA
     ===================================================== */
 
     async function startCamera() {
 
         if (!cameraVideo) return;
 
+
         if (!navigator.mediaDevices?.getUserMedia) {
 
-            toast("Camera is unavailable. Please upload a photo.");
+            toast("Camera unavailable. Please upload a photo.");
 
             return;
 
@@ -1130,6 +1346,7 @@
                 retakeButton.style.display = "none";
             }
 
+
             toast("Camera is ready!");
 
 
@@ -1138,6 +1355,7 @@
             console.error("Camera error:", error);
 
             stopCamera();
+
 
             if (cameraVideo) {
                 cameraVideo.style.display = "none";
@@ -1148,6 +1366,7 @@
             }
 
             toast("Camera permission unavailable. Please upload a photo.");
+
 
         } finally {
 
@@ -1164,7 +1383,7 @@
 
 
     /* =====================================================
-       18. CAPTURE PHOTO
+       21. CAPTURE PHOTO
     ===================================================== */
 
     captureButton?.addEventListener("click", () => {
@@ -1184,10 +1403,14 @@
 
         clearUploadedPhoto();
 
+
         captureCanvas.width = cameraVideo.videoWidth;
+
         captureCanvas.height = cameraVideo.videoHeight;
 
+
         const context = captureCanvas.getContext("2d");
+
 
         if (!context) {
 
@@ -1224,6 +1447,10 @@
         stopCamera();
 
 
+        if (cameraPlaceholder) {
+            cameraPlaceholder.style.display = "none";
+        }
+
         if (retakeButton) {
             retakeButton.style.display = "inline-flex";
         }
@@ -1232,18 +1459,20 @@
             captureButton.disabled = true;
         }
 
+
         toast("Photo captured successfully!");
 
     });
 
 
     /* =====================================================
-       19. RETAKE PHOTO
+       22. RETAKE PHOTO
     ===================================================== */
 
     retakeButton?.addEventListener("click", async () => {
 
         clearUploadedPhoto();
+
 
         if (photoUpload) {
             photoUpload.value = "";
@@ -1261,13 +1490,14 @@
             retakeButton.style.display = "none";
         }
 
+
         await startCamera();
 
     });
 
 
     /* =====================================================
-       20. PHOTO UPLOAD PREVIEW
+       23. PHOTO UPLOAD PREVIEW
     ===================================================== */
 
     photoUpload?.addEventListener("change", event => {
@@ -1305,6 +1535,7 @@
 
         stopCamera();
 
+
         uploadedPhotoURL = URL.createObjectURL(file);
 
 
@@ -1332,13 +1563,14 @@
             captureButton.disabled = true;
         }
 
+
         toast("Photo uploaded successfully!");
 
     });
 
 
     /* =====================================================
-       21. FORM VALUE HELPER
+       24. FORM VALUE HELPER
     ===================================================== */
 
     function getFormValue(form, fieldNames) {
@@ -1348,7 +1580,9 @@
             const field = form.elements.namedItem(name);
 
             if (field && typeof field.value === "string") {
+
                 return field.value.trim();
+
             }
 
         }
@@ -1359,24 +1593,33 @@
 
 
     /* =====================================================
-       22. BOOKING FORM MESSAGE
+       25. BOOKING FORM MESSAGE
     ===================================================== */
 
     function bookingMessage(form) {
 
         const name = getFormValue(form, ["name", "fullName"]);
+
         const phoneValue = getFormValue(form, ["phone", "mobile"]);
+
         const event = getFormValue(form, ["event", "eventType"]);
+
         const date = getFormValue(form, ["date", "eventDate"]);
+
         const guests = getFormValue(form, ["guests", "guestCount"]);
+
         const venue = getFormValue(form, ["location", "venue"]);
+
         const budget = getFormValue(form, ["budget", "eventBudget"]);
+
         const message = getFormValue(form, ["message", "requirements"]);
+
 
         const hasPhoto = Boolean(
             capturedImage?.getAttribute("src") ||
             photoUpload?.files?.length
         );
+
 
         return `
 Hello ${studioName}!
@@ -1394,7 +1637,8 @@ Budget: ${budget}
 Additional Requirements:
 ${message}
 
-Event Reference Photo: ${hasPhoto ? "Selected - I will attach it separately." : "Not provided."}
+Event Reference Photo:
+${hasPhoto ? "Selected - I will attach it separately." : "Not provided."}
 
 Please contact me with more details.
 
@@ -1405,21 +1649,23 @@ Thank you!
 
 
     /* =====================================================
-       23. BOOKING FORM - WHATSAPP
+       26. BOOKING FORM - WHATSAPP
     ===================================================== */
 
     const bookingForm = document.getElementById("bookingForm");
 
+
     bookingForm?.addEventListener("submit", event => {
 
         event.preventDefault();
+
 
         if (!bookingForm.reportValidity()) return;
 
 
         if (!whatsappNumber) {
 
-            toast("Please configure the WhatsApp number.");
+            toast("Please configure the WhatsApp number in config.js.");
 
             return;
 
@@ -1432,20 +1678,12 @@ Thank you!
             `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 
-        const whatsappWindow = window.open(
-            url,
-            "_blank",
-            "noopener,noreferrer"
-        );
+        /*
+           Do not rely on window.open() returning a Window object.
+           Browsers may return null when using noopener.
+        */
 
-
-        if (!whatsappWindow) {
-
-            toast("Please allow pop-ups to open WhatsApp.");
-
-            return;
-
-        }
+        window.open(url, "_blank", "noopener,noreferrer");
 
         toast("Opening your WhatsApp booking enquiry...");
 
@@ -1453,14 +1691,16 @@ Thank you!
 
 
     /* =====================================================
-       24. CONTACT FORM - EMAIL
+       27. CONTACT FORM - EMAIL
     ===================================================== */
 
     const contactForm = document.getElementById("contactForm");
 
+
     contactForm?.addEventListener("submit", event => {
 
         event.preventDefault();
+
 
         if (!contactForm.reportValidity()) return;
 
@@ -1475,13 +1715,18 @@ Thank you!
 
 
         const name = getFormValue(contactForm, ["name", "fullName"]);
+
         const visitorEmail = getFormValue(contactForm, ["email"]);
+
         const visitorPhone = getFormValue(contactForm, ["phone", "mobile"]);
+
         const eventType = getFormValue(contactForm, ["event", "eventType"]);
+
         const message = getFormValue(contactForm, ["message", "requirements"]);
 
 
         const subject = `New Event Enquiry - ${name}`;
+
 
         const body = `
 Hello ${studioName},
@@ -1501,7 +1746,7 @@ Sent from the ${studioName} website.
 
 
         const mailtoURL =
-            `mailto:${email}` +
+            `mailto:${encodeURIComponent(email)}` +
             `?subject=${encodeURIComponent(subject)}` +
             `&body=${encodeURIComponent(body)}`;
 
@@ -1514,28 +1759,25 @@ Sent from the ${studioName} website.
 
 
     /* =====================================================
-       25. CONFIGURATION DATA ATTRIBUTES
-       
-       Supported HTML:
-       <span data-config="phone"></span>
-       <span data-config="email"></span>
-       <span data-config="location"></span>
-       <a data-config="instagram">Instagram</a>
+       28. DYNAMIC CONTACT DETAILS
     ===================================================== */
 
     const configValues = {
+
         studioName,
         tagline,
         phone,
         email,
         location: locationName,
         instagram
+
     };
 
 
     document.querySelectorAll("[data-config]").forEach(element => {
 
         const key = element.dataset.config;
+
         const value = configValues[key];
 
         if (!value) return;
@@ -1545,7 +1787,9 @@ Sent from the ${studioName} website.
 
             if (key === "phone") {
 
-                element.href = `tel:${phoneLink}`;
+                element.href = phoneLink
+                    ? `tel:${phoneLink}`
+                    : "#";
 
             } else if (key === "email") {
 
@@ -1553,10 +1797,15 @@ Sent from the ${studioName} website.
 
             } else if (key === "instagram") {
 
-                element.href = instagram;
+                element.href = getSafeInstagram();
 
                 element.target = "_blank";
+
                 element.rel = "noopener noreferrer";
+
+            } else {
+
+                element.textContent = value;
 
             }
 
@@ -1570,18 +1819,7 @@ Sent from the ${studioName} website.
 
 
     /* =====================================================
-       26. DYNAMIC CURRENT YEAR
-    ===================================================== */
-
-    const currentYear = document.getElementById("year");
-
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-    }
-
-
-    /* =====================================================
-       27. CAMERA & RESOURCE CLEANUP
+       29. RESOURCE CLEANUP
     ===================================================== */
 
     window.addEventListener("pagehide", () => {
@@ -1589,6 +1827,7 @@ Sent from the ${studioName} website.
         stopCamera();
 
         clearUploadedPhoto();
+
 
         if (lightbox) {
 
@@ -1600,13 +1839,14 @@ Sent from the ${studioName} website.
 
         }
 
+
         document.body.style.overflow = "";
 
     });
 
 
     /* =====================================================
-       28. WEBSITE INITIALIZATION
+       30. WEBSITE INITIALIZATION
     ===================================================== */
 
     console.log(
@@ -1615,8 +1855,9 @@ Sent from the ${studioName} website.
     );
 
     console.log(
-        "%cWebsite JavaScript loaded.",
+        "%cWebsite JavaScript loaded successfully.",
         "color:#f4b82e;font-size:12px;"
     );
+
 
 })();
