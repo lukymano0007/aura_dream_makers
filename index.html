@@ -3,31 +3,21 @@
 <html lang="en">
 
 <head>
-    <!-- ==========================================
-         BASIC META
-    =========================================== -->
-
+    <!-- BASIC META -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#071b32">
-
+    <meta name="theme-color" content="#050914">
     <meta name="description"
         content="Aura Dream Makers brings your celebrations to life with professional wedding planning, birthday events, concerts, corporate events, stage production, decoration, photography and complete event solutions.">
-
     <meta name="keywords"
         content="Aura Dream Makers, Event Management, Wedding Planner, Birthday Events, Corporate Events, Concert Management, Stage Decoration, Sound and Lighting, Event Photography">
-
     <meta name="author" content="Aura Dream Makers">
     <meta name="robots" content="index, follow">
 
     <title>Aura Dream Makers | Creative Event Management &amp; Production</title>
 
-
-    <!-- ==========================================
-         GOOGLE FONTS
-    =========================================== -->
-
+    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -35,75 +25,53 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-
-    <!-- ==========================================
-         FONT AWESOME
-    =========================================== -->
-
+    <!-- FONT AWESOME -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-
-    <!-- ==========================================
-         CSS FILES
-    =========================================== -->
-
+    <!-- GLOBAL CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- HOME PAGE CSS -->
     <link rel="stylesheet" href="assets/css/index.css">
 
-
-    <!-- ==========================================
-         JAVASCRIPT FILES
-    =========================================== -->
-
+    <!-- JAVASCRIPT -->
     <script defer src="assets/js/config.js"></script>
     <script defer src="assets/js/site.js"></script>
-
 </head>
-
 
 <body class="page-enter">
 
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
-
     <main>
 
-
         <!-- ==========================================
-             01. HERO SECTION
+             01. HOME HERO
         =========================================== -->
 
         <section class="hero" id="home">
 
-            <!-- Hero Background Media -->
+            <!-- Background media -->
+            <div class="hero-media" aria-hidden="true">
 
-            <div class="hero-media">
-
-                <!-- Fallback Image -->
-
+                <!-- Fallback poster image -->
                 <img
+                    class="hero-poster"
                     src="assets/images/hero-poster.jpg"
                     alt=""
-                    aria-hidden="true"
-                    loading="eager"
                     fetchpriority="high"
+                    loading="eager"
                     decoding="async">
 
-
-                <!-- Background Video -->
-
+                <!-- Background video -->
                 <video
                     class="hero-background-video"
                     autoplay
                     muted
                     loop
                     playsinline
-                    preload="metadata"
+                    preload="auto"
                     poster="assets/images/hero-poster.jpg"
-                    aria-hidden="true"
                     tabindex="-1">
 
                     <source
@@ -114,42 +82,37 @@
 
             </div>
 
-
-            <!-- Hero Content -->
-
-            <div class="container">
+            <!-- Hero content -->
+            <div class="container hero-container">
 
                 <div class="hero-copy">
 
-                    <!-- Brand Logo -->
-
-                    <img
-                        class="hero-logo"
-                        src="assets/aura-dream-makers-logo.png"
-                        alt="Aura Dream Makers Logo"
-                        width="165"
-                        height="165"
-                        fetchpriority="high"
-                        decoding="async">
-
-
-                    <!-- Eyebrow -->
-
-                    <div class="eyebrow">
-                        WE PLAN. WE CREATE. WE CELEBRATE.
+                    <!-- Brand logo -->
+                    <div class="hero-logo-wrap">
+                        <img
+                            class="hero-logo"
+                            src="assets/aura-dream-makers-logo.png"
+                            alt="Aura Dream Makers"
+                            width="165"
+                            height="165"
+                            fetchpriority="high"
+                            loading="eager"
+                            decoding="async">
                     </div>
 
+                    <!-- Eyebrow -->
+                    <span class="eyebrow">
+                        WE PLAN. WE CREATE. WE CELEBRATE.
+                    </span>
 
-                    <!-- Main Heading -->
-
+                    <!-- Main heading -->
                     <h1>
-                        Your dream event.<br>
+                        Your dream event.
+                        <br>
                         <em>Our grand execution.</em>
                     </h1>
 
-
                     <!-- Description -->
-
                     <p class="lead">
                         From elegant weddings and unforgettable birthdays
                         to high-energy concerts and corporate experiences —
@@ -157,14 +120,13 @@
                         a spectacular memory.
                     </p>
 
-
-                    <!-- Action Buttons -->
-
+                    <!-- Action buttons -->
                     <div class="hero-actions">
 
                         <a href="booking.html" class="btn">
                             PLAN YOUR EVENT
-                            <span>↗</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"></i>
                         </a>
 
                         <a href="services.html" class="btn ghost">
@@ -173,22 +135,20 @@
 
                     </div>
 
-
                     <!-- Highlights -->
-
                     <div class="hero-note">
 
-                        <div>
+                        <div class="hero-highlight">
                             <strong>360°</strong>
                             <span>Event solutions</span>
                         </div>
 
-                        <div>
+                        <div class="hero-highlight">
                             <strong>4K</strong>
                             <span>Visual production</span>
                         </div>
 
-                        <div>
+                        <div class="hero-highlight">
                             <strong>∞</strong>
                             <span>Memories made</span>
                         </div>
@@ -199,8 +159,11 @@
 
             </div>
 
-        </section>
+            <a href="#featured" class="hero-scroll" aria-label="Scroll to featured events">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
 
+        </section>
 
 
         <!-- ==========================================
@@ -211,21 +174,16 @@
 
             <div class="container">
 
-                <!-- Section Heading -->
-
                 <div class="section-head reveal">
 
                     <div>
-
-                        <div class="eyebrow">
-                            WHAT WE CREATE
-                        </div>
+                        <span class="eyebrow">WHAT WE CREATE</span>
 
                         <h2>
-                            Every occasion deserves<br>
+                            Every occasion deserves
+                            <br>
                             <em>a grand experience.</em>
                         </h2>
-
                     </div>
 
                     <p>
@@ -236,26 +194,19 @@
 
                 </div>
 
-
-                <!-- Event Cards -->
-
-                <div class="grid grid-3">
-
+                <div class="grid grid-3 featured-grid">
 
                     <!-- Wedding -->
-
                     <article class="card tilt reveal event-card">
 
                         <div class="event-image">
-
                             <img
                                 src="assets/images/wedding.jpg"
                                 alt="Wedding ceremony and reception"
                                 loading="lazy"
                                 decoding="async">
 
-                            <span class="event-number">01</span>
-
+                            <span class="event-number" aria-hidden="true">01</span>
                         </div>
 
                         <div class="card-body">
@@ -271,28 +222,24 @@
                             </p>
 
                             <a class="eyebrow" href="events.html">
-                                EXPLORE ↗
+                                EXPLORE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
 
                         </div>
 
                     </article>
 
-
                     <!-- Birthday -->
-
                     <article class="card tilt reveal event-card">
 
                         <div class="event-image">
-
                             <img
                                 src="assets/images/birthday.jpg"
                                 alt="Birthday celebration"
                                 loading="lazy"
                                 decoding="async">
 
-                            <span class="event-number">02</span>
-
+                            <span class="event-number" aria-hidden="true">02</span>
                         </div>
 
                         <div class="card-body">
@@ -308,28 +255,24 @@
                             </p>
 
                             <a class="eyebrow" href="events.html">
-                                EXPLORE ↗
+                                EXPLORE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
 
                         </div>
 
                     </article>
 
-
                     <!-- Concert -->
-
                     <article class="card tilt reveal event-card">
 
                         <div class="event-image">
-
                             <img
                                 src="assets/images/concert.jpg"
                                 alt="Live concert stage"
                                 loading="lazy"
                                 decoding="async">
 
-                            <span class="event-number">03</span>
-
+                            <span class="event-number" aria-hidden="true">03</span>
                         </div>
 
                         <div class="card-body">
@@ -345,13 +288,12 @@
                             </p>
 
                             <a class="eyebrow" href="events.html">
-                                EXPLORE ↗
+                                EXPLORE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
 
                         </div>
 
                     </article>
-
 
                 </div>
 
@@ -360,19 +302,16 @@
         </section>
 
 
-
         <!-- ==========================================
              03. AURA EXPERIENCE
         =========================================== -->
 
         <section class="section home-experience" id="experience">
 
-            <div class="container split">
+            <div class="container split experience-layout">
 
-
-                <!-- Experience Image -->
-
-                <div class="split-img reveal">
+                <!-- Experience image -->
+                <div class="split-img experience-image reveal">
 
                     <img
                         src="assets/images/event-production.jpg"
@@ -382,17 +321,14 @@
 
                 </div>
 
-
-                <!-- Experience Content -->
-
+                <!-- Experience content -->
                 <div class="experience-content reveal">
 
-                    <div class="eyebrow">
-                        THE AURA EXPERIENCE
-                    </div>
+                    <span class="eyebrow">THE AURA EXPERIENCE</span>
 
                     <h2>
-                        From first idea<br>
+                        From first idea
+                        <br>
                         <em>to final applause.</em>
                     </h2>
 
@@ -405,9 +341,6 @@
                         You enjoy the occasion while we manage
                         the details.
                     </p>
-
-
-                    <!-- Statistics -->
 
                     <div class="stats">
 
@@ -428,21 +361,19 @@
 
                     </div>
 
-
-                    <!-- About Button -->
-
-                    <p>
+                    <div class="experience-action">
                         <a class="btn ghost" href="about.html">
-                            KNOW OUR STORY ↗
+                            KNOW OUR STORY
+                            <i class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"></i>
                         </a>
-                    </p>
+                    </div>
 
                 </div>
 
             </div>
 
         </section>
-
 
 
         <!-- ==========================================
@@ -453,22 +384,16 @@
 
             <div class="container">
 
-
-                <!-- Section Heading -->
-
                 <div class="section-head reveal">
 
                     <div>
-
-                        <div class="eyebrow">
-                            OUR EVENT SERVICES
-                        </div>
+                        <span class="eyebrow">OUR EVENT SERVICES</span>
 
                         <h2>
-                            All the details.<br>
+                            All the details.
+                            <br>
                             <em>One dream team.</em>
                         </h2>
-
                     </div>
 
                     <p>
@@ -478,98 +403,93 @@
 
                 </div>
 
-
-                <!-- Service Cards -->
-
-                <div class="grid grid-3">
-
+                <div class="grid grid-3 services-grid">
 
                     <!-- Decoration -->
-
-                    <article class="card card-body reveal service-card">
+                    <article class="card reveal service-card">
 
                         <div class="service-image">
-
                             <img
                                 src="assets/images/theme-decoration.jpg"
                                 alt="Creative theme and stage decoration"
                                 loading="lazy"
                                 decoding="async">
+                        </div>
+
+                        <div class="card-body">
+
+                            <span class="icon" aria-hidden="true">♛</span>
+
+                            <h3>Theme &amp; Decoration</h3>
+
+                            <p>
+                                Stage design, floral decor,
+                                entrance arches, mandap,
+                                balloon and theme styling.
+                            </p>
 
                         </div>
 
-                        <span class="icon" aria-hidden="true">♛</span>
-
-                        <h3>Theme &amp; Decoration</h3>
-
-                        <p>
-                            Stage design, floral decor,
-                            entrance arches, mandap,
-                            balloon and theme styling.
-                        </p>
-
                     </article>
 
-
-                    <!-- Sound and Lighting -->
-
-                    <article class="card card-body reveal service-card">
+                    <!-- Sound and lighting -->
+                    <article class="card reveal service-card">
 
                         <div class="service-image">
-
                             <img
                                 src="assets/images/sound-lighting.jpg"
                                 alt="Professional sound and lighting setup"
                                 loading="lazy"
                                 decoding="async">
+                        </div>
+
+                        <div class="card-body">
+
+                            <span class="icon" aria-hidden="true">♫</span>
+
+                            <h3>Sound &amp; Lighting</h3>
+
+                            <p>
+                                DJ, audio systems, concert lighting,
+                                truss, LED walls and special effects.
+                            </p>
 
                         </div>
 
-                        <span class="icon" aria-hidden="true">♫</span>
-
-                        <h3>Sound &amp; Lighting</h3>
-
-                        <p>
-                            DJ, audio systems, concert lighting,
-                            truss, LED walls and special effects.
-                        </p>
-
                     </article>
 
-
                     <!-- Photography -->
-
-                    <article class="card card-body reveal service-card">
+                    <article class="card reveal service-card">
 
                         <div class="service-image">
-
                             <img
                                 src="assets/images/photography.jpg"
                                 alt="Professional event photography"
                                 loading="lazy"
                                 decoding="async">
+                        </div>
+
+                        <div class="card-body">
+
+                            <span class="icon" aria-hidden="true">◉</span>
+
+                            <h3>Photo &amp; Video</h3>
+
+                            <p>
+                                Photography, cinematic films,
+                                live streaming, social media reels
+                                and event highlights.
+                            </p>
 
                         </div>
 
-                        <span class="icon" aria-hidden="true">◉</span>
-
-                        <h3>Photo &amp; Video</h3>
-
-                        <p>
-                            Photography, cinematic films,
-                            live streaming, social media reels
-                            and event highlights.
-                        </p>
-
                     </article>
-
 
                 </div>
 
             </div>
 
         </section>
-
 
 
         <!-- ==========================================
@@ -580,22 +500,16 @@
 
             <div class="container">
 
-
-                <!-- Section Heading -->
-
                 <div class="section-head reveal">
 
                     <div>
-
-                        <div class="eyebrow">
-                            OUR EVENT MOMENTS
-                        </div>
+                        <span class="eyebrow">OUR EVENT MOMENTS</span>
 
                         <h2>
-                            Watch our events.<br>
+                            Watch our events.
+                            <br>
                             <em>Feel the experience.</em>
                         </h2>
-
                     </div>
 
                     <p>
@@ -606,14 +520,9 @@
 
                 </div>
 
-
-                <!-- Video Cards -->
-
                 <div class="grid grid-3 video-grid">
 
-
-                    <!-- Wedding Video -->
-
+                    <!-- Wedding video -->
                     <article class="card video-card reveal">
 
                         <div class="video-wrapper">
@@ -632,9 +541,7 @@
 
                             </video>
 
-                            <span class="video-label">
-                                WEDDING FILM
-                            </span>
+                            <span class="video-label">WEDDING FILM</span>
 
                         </div>
 
@@ -642,21 +549,18 @@
 
                             <h3>Wedding Highlights</h3>
 
-                            <p>
-                                Beautiful moments captured forever.
-                            </p>
+                            <p>Beautiful moments captured forever.</p>
 
                             <a href="videos.html" class="eyebrow">
-                                MORE VIDEOS ↗
+                                MORE VIDEOS <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i>
                             </a>
 
                         </div>
 
                     </article>
 
-
-                    <!-- Birthday Video -->
-
+                    <!-- Birthday video -->
                     <article class="card video-card reveal">
 
                         <div class="video-wrapper">
@@ -675,9 +579,7 @@
 
                             </video>
 
-                            <span class="video-label">
-                                BIRTHDAY FILM
-                            </span>
+                            <span class="video-label">BIRTHDAY FILM</span>
 
                         </div>
 
@@ -685,21 +587,18 @@
 
                             <h3>Birthday Celebrations</h3>
 
-                            <p>
-                                Fun, happiness and unforgettable memories.
-                            </p>
+                            <p>Fun, happiness and unforgettable memories.</p>
 
                             <a href="videos.html" class="eyebrow">
-                                MORE VIDEOS ↗
+                                MORE VIDEOS <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i>
                             </a>
 
                         </div>
 
                     </article>
 
-
-                    <!-- Concert Video -->
-
+                    <!-- Concert video -->
                     <article class="card video-card reveal">
 
                         <div class="video-wrapper">
@@ -718,9 +617,7 @@
 
                             </video>
 
-                            <span class="video-label">
-                                CONCERT FILM
-                            </span>
+                            <span class="video-label">CONCERT FILM</span>
 
                         </div>
 
@@ -728,29 +625,25 @@
 
                             <h3>Concert &amp; Live Shows</h3>
 
-                            <p>
-                                Experience the energy of live events.
-                            </p>
+                            <p>Experience the energy of live events.</p>
 
                             <a href="videos.html" class="eyebrow">
-                                MORE VIDEOS ↗
+                                MORE VIDEOS <i class="fa-solid fa-arrow-right"
+                                    aria-hidden="true"></i>
                             </a>
 
                         </div>
 
                     </article>
 
-
                 </div>
-
-
-                <!-- All Videos Button -->
 
                 <div class="video-more reveal">
 
                     <a href="videos.html" class="btn ghost">
                         VIEW ALL VIDEOS
-                        <span>↗</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"
+                            aria-hidden="true"></i>
                     </a>
 
                 </div>
@@ -758,7 +651,6 @@
             </div>
 
         </section>
-
 
 
         <!-- ==========================================
@@ -771,14 +663,13 @@
 
                 <div class="banner reveal">
 
-                    <div>
+                    <div class="home-cta-content">
 
-                        <div class="eyebrow">
-                            LET'S MAKE IT HAPPEN
-                        </div>
+                        <span class="eyebrow">LET'S MAKE IT HAPPEN</span>
 
                         <h2>
-                            Your celebration starts<br>
+                            Your celebration starts
+                            <br>
                             <em>with one conversation.</em>
                         </h2>
 
@@ -789,10 +680,10 @@
 
                     </div>
 
-
                     <a class="btn" href="booking.html">
                         GET AN EVENT QUOTE
-                        <span>↗</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"
+                            aria-hidden="true"></i>
                     </a>
 
                 </div>
@@ -801,9 +692,7 @@
 
         </section>
 
-
     </main>
 
 </body>
-
 </html>
