@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Contact Aura Dream Makers for event bookings, wedding planning, corporate events, event production, vendor collaborations and creative celebrations.">
+
+    <meta name="keywords"
+        content="Aura Dream Makers, Contact Event Management, Event Booking, Wedding Planner, Corporate Events, Event Production">
+
+    <meta name="author" content="Aura Dream Makers">
+    <meta name="theme-color" content="#071b32">
+
+    <title>Contact Us | Aura Dream Makers</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Global + Contact CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+
+    <!-- Configuration + Main JavaScript -->
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/site.js"></script>
+</head>
+
+<body class="page-enter">
+
+    <main>
+
+        <!-- CONTACT HERO -->
+        <section class="page-hero contact-hero">
+
+            <div class="container">
+
+                <nav class="crumb" aria-label="Breadcrumb">
+                    <a href="index.html">HOME</a>
+                    <span>/</span>
+                    <span aria-current="page">CONTACT</span>
+                </nav>
+
+                <div class="eyebrow">LET'S CONNECT</div>
+
+                <h1>
+                    Tell us your idea.<br>
+                    <em>We'll bring the magic.</em>
+                </h1>
+
+                <p class="lead">
+                    For event bookings, production enquiries,
+                    vendor collaborations or any questions,
+                    reach out to Aura Dream Makers.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT CONTENT -->
+        <section class="section contact-section">
+
+            <div class="container split">
+
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-info reveal">
+
+                    <div class="eyebrow">CONTACT THE TEAM</div>
+
+                    <h2>
+                        Every great event<br>
+                        <em>starts with a hello.</em>
+                    </h2>
+
+                    <p class="lead">
+                        Share your event date, venue and vision.
+                        We will get back to discuss the next steps
+                        and help bring your ideas to life.
+                    </p>
+
+                    <!-- CONTACT DETAILS -->
+                    <div class="card card-body contact-details">
+
+                        <h3>Event Enquiry Desk</h3>
+
+                        <div class="contact-detail-item">
+                            <span class="contact-detail-icon">☎</span>
+                            <div>
+                                <strong>Phone</strong>
+                                <p id="contactPhone">Loading...</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <span class="contact-detail-icon">✉</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p id="contactEmail">Loading...</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <span class="contact-detail-icon">⌖</span>
+                            <div>
+                                <strong>Location</strong>
+                                <p>Tamil Nadu, India</p>
+                            </div>
+                        </div>
+
+                        <a
+                            class="btn contact-whatsapp"
+                            id="contactWhatsApp"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            CHAT ON WHATSAPP
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+                <form class="form-wrap contact-form reveal" id="contactForm">
+
+                    <div class="contact-form-heading">
+                        <div class="eyebrow">SEND AN ENQUIRY</div>
+                        <h2>Let's talk about your event.</h2>
+                        <p>Fill in the details below and share your ideas with us.</p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- NAME -->
+                        <div class="field">
+                            <label for="contactName">Your Name *</label>
+                            <input
+                                type="text"
+                                id="contactName"
+                                name="name"
+                                placeholder="Enter your name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="field">
+                            <label for="contactEmailInput">Email Address *</label>
+                            <input
+                                type="email"
+                                id="contactEmailInput"
+                                name="email"
+                                placeholder="example@email.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <!-- PHONE -->
+                        <div class="field full">
+                            <label for="contactPhoneInput">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="contactPhoneInput"
+                                name="phone"
+                                placeholder="+91"
+                                autocomplete="tel"
+                            >
+                        </div>
+
+                        <!-- EVENT TYPE -->
+                        <div class="field full">
+                            <label for="contactEvent">Event Type</label>
+                            <input
+                                type="text"
+                                id="contactEvent"
+                                name="event"
+                                placeholder="Wedding, concert, corporate event..."
+                            >
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="field full">
+                            <label for="contactMessage">Your Message *</label>
+                            <textarea
+                                id="contactMessage"
+                                name="message"
+                                rows="6"
+                                placeholder="Tell us about your event, requirements or questions..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <div class="field full contact-submit">
+
+                            <button class="btn" type="submit">
+                                SEND EMAIL
+                                <span aria-hidden="true">↗</span>
+                            </button>
+
+                            <p class="preview-note">
+                                Opens your default email application
+                                with your enquiry ready to send.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

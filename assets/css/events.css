@@ -1,0 +1,301 @@
+
+/* =====================================================
+   AURA DREAM MAKERS
+   EVENTS PAGE STYLES
+   File: assets/css/events.css
+===================================================== */
+
+/* EVENTS HERO */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    top: -180px;
+    right: -120px;
+    background: radial-gradient(
+        circle,
+        rgba(0, 170, 255, 0.2),
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    animation: eventsTitleIn 0.9s ease both;
+}
+
+.page-hero .lead {
+    animation: eventsTextIn 1s ease 0.15s both;
+}
+
+/* EVENTS SECTION */
+.section {
+    position: relative;
+}
+
+.section-head {
+    margin-bottom: 38px;
+}
+
+.section-head h2 {
+    margin-bottom: 12px;
+}
+
+.section-head p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* EVENT GRID */
+.grid.grid-3 {
+    align-items: stretch;
+}
+
+/* EVENT CARDS */
+.card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(18, 35, 68, 0.96),
+        rgba(7, 17, 37, 0.98)
+    );
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition:
+        transform 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(0, 170, 255, 0.5);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(0, 170, 255, 0.1);
+}
+
+/* EVENT CARD IMAGE */
+.card > img,
+.card .card-img,
+.card figure img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover > img,
+.card:hover .card-img,
+.card:hover figure img {
+    transform: scale(1.07);
+}
+
+/* EVENT CARD BODY */
+.card-body {
+    position: relative;
+    padding: 24px;
+}
+
+.card-body h3 {
+    color: var(--text);
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.card:hover .card-body h3 {
+    color: var(--gold);
+}
+
+.card-body p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* EVENT ICON */
+.card .icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+    color: var(--gold);
+    background: rgba(0, 170, 255, 0.1);
+    border: 1px solid rgba(0, 170, 255, 0.2);
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease;
+}
+
+.card:hover .icon {
+    transform: rotate(-8deg) scale(1.08);
+    background: rgba(244, 184, 46, 0.15);
+}
+
+/* EVENT CARD DECORATIVE LINE */
+.card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--gold)
+    );
+    transition: width 0.5s ease;
+}
+
+.card:hover::after {
+    width: 100%;
+}
+
+/* EVENT CTA BANNER */
+.banner {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 170, 255, 0.25);
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(0, 170, 255, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            rgba(13, 30, 59, 0.98),
+            rgba(8, 18, 39, 0.98)
+        );
+}
+
+.banner h2 {
+    position: relative;
+    z-index: 1;
+}
+
+.banner p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.banner .btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* BUTTON HOVER */
+.section .btn {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.section .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.18);
+}
+
+/* ANIMATIONS */
+@keyframes eventsTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes eventsTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .grid.grid-3 {
+        gap: 18px;
+    }
+
+    .card > img,
+    .card .card-img,
+    .card figure img {
+        height: 210px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+    .page-hero {
+        padding-top: 65px;
+        padding-bottom: 55px;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3rem);
+    }
+
+    .grid.grid-3 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card > img,
+    .card .card-img,
+    .card figure img {
+        height: 220px;
+    }
+
+    .card-body {
+        padding: 22px;
+    }
+
+    .banner {
+        padding: 26px 20px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .page-hero h1,
+    .page-hero .lead {
+        animation: none;
+    }
+
+    .card,
+    .card > img,
+    .card .card-img,
+    .card figure img,
+    .card .icon,
+    .section .btn {
+        transition: none;
+    }
+}

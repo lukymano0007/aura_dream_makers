@@ -1,0 +1,1233 @@
+
+/* =========================================================
+   AURA DREAM MAKERS
+   MASTER COMMON STYLESHEET
+   Theme: Electric Blue + Premium Gold
+   File: assets/css/style.css
+========================================================= */
+
+/* 01. GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* 02. ROOT VARIABLES */
+:root {
+    --bg: #050914;
+    --panel: #0d1730;
+    --panel2: #122344;
+
+    --text: #f7f8ff;
+    --muted: #aab8d2;
+
+    --gold: #f4b82e;
+    --gold2: #ffe18a;
+
+    --blue: #00aaff;
+    --blue2: #006bcb;
+
+    --line: rgba(120, 180, 255, 0.18);
+
+    --max: 1200px;
+
+    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+
+    --transition: 0.35s ease;
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 28px;
+
+    --shadow-blue: 0 0 35px rgba(0, 170, 255, 0.15);
+    --shadow-gold: 0 0 35px rgba(244, 184, 46, 0.15);
+}
+
+
+/* 03. RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 12% 12%, #006bcb25, transparent 36%),
+        radial-gradient(ellipse at 90% 65%, #d99a1b17, transparent 34%);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul,
+ol {
+    list-style-position: inside;
+}
+
+::selection {
+    background: var(--gold);
+    color: #101522;
+}
+
+
+/* 04. SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050914;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--blue), var(--gold));
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold2);
+}
+
+
+/* 05. COMMON CONTAINER */
+.container {
+    width: min(var(--max), calc(100% - 42px));
+    margin-inline: auto;
+}
+
+
+/* 06. HEADER */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    background: rgba(4, 9, 22, 0.82);
+    border-bottom: 1px solid transparent;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition: background 0.35s ease, border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.topbar.scrolled {
+    background: rgba(4, 9, 22, 0.97);
+    border-color: var(--line);
+    box-shadow: 0 10px 35px #0005;
+}
+
+.nav {
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+
+/* 07. BRAND / LOGO ALIGNMENT */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 12px;
+
+    color: var(--text);
+
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.brand img {
+    width: 56px;
+    height: 56px;
+
+    flex: 0 0 56px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 50%;
+}
+
+.brand span {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.brand small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--gold2);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.3;
+}
+
+
+/* 08. NAVIGATION LINKS */
+.navlinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(12px, 1.6vw, 22px);
+
+    min-width: 0;
+}
+
+.navlinks a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 0;
+
+    color: #d1d9eb;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.navlinks a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+
+    transition: width 0.3s ease;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+    color: var(--gold2);
+}
+
+.navlinks a:hover::after,
+.navlinks a.active::after {
+    width: 100%;
+}
+
+
+/* 09. HEADER BOOKING BUTTON */
+.nav > .btn {
+    flex: 0 0 auto;
+
+    padding: 12px 17px;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* 10. MOBILE MENU BUTTON */
+.menu-btn {
+    display: none;
+
+    flex: 0 0 auto;
+
+    width: 43px;
+    height: 43px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: rgba(10, 25, 49, 0.9);
+    color: white;
+
+    font-size: 21px;
+    line-height: 1;
+
+    transition: var(--transition);
+}
+
+.menu-btn:hover,
+.menu-btn.active {
+    border-color: var(--gold);
+    color: var(--gold2);
+    box-shadow: var(--shadow-gold);
+}
+
+
+/* 11. BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 13px 22px;
+
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+
+    background: linear-gradient(120deg, var(--gold2), var(--gold));
+    color: #15100a;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-align: center;
+
+    box-shadow: 0 0 24px #f4b82e22;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 38px #f4b82e55;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--text);
+    box-shadow: none;
+}
+
+.btn.ghost:hover {
+    background: #00aaff17;
+    color: var(--gold2);
+    border-color: var(--blue);
+}
+
+
+/* 12. TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.055em;
+}
+
+h1,
+h2,
+h3 {
+    margin: 18px 0;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold2);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+
+    width: 32px;
+    height: 2px;
+    flex: 0 0 32px;
+
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+}
+
+.lead {
+    max-width: 650px;
+
+    color: #bdc9df;
+
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+
+/* 13. SECTIONS */
+.section {
+    position: relative;
+    padding: 100px 0;
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+    margin-bottom: 42px;
+}
+
+.section-head p {
+    max-width: 440px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* 14. GRID */
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* 15. CARDS */
+.card {
+    min-width: 0;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #112346, #091327);
+
+    border: 1px solid var(--line);
+    border-radius: 22px;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.45s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    border-color: #f4b82e80;
+
+    box-shadow:
+        0 20px 55px #0009,
+        0 0 32px #00aaff18;
+}
+
+.card img {
+    width: 100%;
+    height: 245px;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+.card:hover img {
+    transform: scale(1.06);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-body p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.icon {
+    color: var(--gold2);
+    font-size: 24px;
+}
+
+
+/* 16. SPLIT LAYOUT */
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+    gap: 65px;
+}
+
+.split-img {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    box-shadow:
+        18px 18px 0 #f4b82e16,
+        0 0 35px #008dff19;
+}
+
+.split-img img {
+    width: 100%;
+    height: 520px;
+
+    object-fit: cover;
+
+    transition: transform 1s ease;
+}
+
+.split-img:hover img {
+    transform: scale(1.05);
+}
+
+
+/* 17. STATS */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+
+    margin-top: 34px;
+}
+
+.stat strong {
+    display: block;
+
+    color: var(--gold2);
+
+    font: 800 34px var(--font-heading);
+}
+
+.stat span {
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+/* 18. CTA BANNER */
+.banner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+    padding: 55px;
+
+    overflow: hidden;
+
+    border: 1px solid #f4b82e50;
+    border-radius: 28px;
+
+    background: linear-gradient(
+        120deg,
+        #182d52,
+        #101b34 65%,
+        #332713
+    );
+}
+
+.banner::after {
+    content: "";
+
+    position: absolute;
+    top: -170px;
+    right: 15%;
+
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid #f4b82e45;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px #00aaff0b,
+        0 0 0 70px #f4b82e08;
+
+    pointer-events: none;
+}
+
+.banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* 19. PAGE HERO */
+.page-hero {
+    position: relative;
+
+    padding: 165px 0 85px;
+
+    background: radial-gradient(
+        ellipse at 75% 20%,
+        #006bcb30,
+        transparent 45%
+    );
+
+    border-bottom: 1px solid var(--line);
+}
+
+.page-hero h1 {
+    font-size: clamp(46px, 7vw, 82px);
+    line-height: 1.08;
+}
+
+.page-hero .lead {
+    max-width: 700px;
+}
+
+
+/* 20. BREADCRUMB */
+.crumb {
+    margin-bottom: 20px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.crumb span {
+    color: var(--gold2);
+}
+
+.crumb a:hover {
+    color: var(--gold2);
+}
+
+
+/* 21. FORMS */
+.form-wrap {
+    width: 100%;
+    max-width: 850px;
+
+    margin-inline: auto;
+    padding: clamp(22px, 5vw, 48px);
+
+    background: linear-gradient(145deg, #112346, #091327);
+
+    border: 1px solid var(--line);
+    border-radius: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    color: #d5e0f3;
+
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px;
+
+    background: #060d1c;
+    color: white;
+
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #f4b82e18;
+}
+
+.field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #7786a3;
+}
+
+.field select option {
+    background: #091327;
+    color: white;
+}
+
+
+/* 22. FOOTER */
+.footer {
+    padding: 70px 0 28px;
+
+    background: #030711;
+
+    border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 45px;
+}
+
+.footer-grid > div {
+    min-width: 0;
+}
+
+.footer .brand {
+    margin-bottom: 18px;
+}
+
+.footer p,
+.footer a {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer a {
+    transition: color 0.25s ease;
+}
+
+.footer a:hover {
+    color: var(--gold2);
+}
+
+.footer h4 {
+    margin-bottom: 16px;
+
+    color: var(--text);
+
+    font: 700 12px var(--font-heading);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.copyright {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 45px;
+    padding-top: 22px;
+
+    color: #7786a3;
+    font-size: 10px;
+
+    border-top: 1px solid var(--line);
+}
+
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.social a {
+    padding: 7px 13px;
+
+    border: 1px solid var(--line);
+    border-radius: 30px;
+}
+
+
+/* 23. SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(.2, .8, .2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 24. PAGE ENTRANCE */
+.page-enter {
+    animation: pageIn 0.7s both;
+}
+
+
+/* 25. WHATSAPP FLOAT BUTTON */
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 110;
+
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #25d366;
+    color: #06140a;
+
+    font-size: 24px;
+
+    box-shadow: 0 8px 30px #25d36655;
+
+    transition: 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) rotate(8deg);
+}
+
+
+/* 26. SHARE BUTTON */
+.share-btn {
+    position: fixed;
+    right: 26px;
+    bottom: 88px;
+    z-index: 110;
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    background: #142440;
+    color: white;
+
+    font-size: 18px;
+
+    transition: 0.3s ease;
+}
+
+.share-btn:hover {
+    color: var(--gold2);
+    border-color: var(--gold);
+    transform: rotate(12deg) scale(1.08);
+}
+
+
+/* 27. TOAST */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    z-index: 200;
+
+    max-width: calc(100% - 30px);
+    padding: 12px 20px;
+
+    background: #182746;
+    color: white;
+
+    border: 1px solid var(--line);
+    border-radius: 30px;
+
+    font-size: 12px;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, 20px);
+
+    transition: 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+
+/* 28. ANIMATIONS */
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+/* 29. TABLET RESPONSIVE */
+@media (max-width: 1050px) {
+
+    .nav {
+        gap: 14px;
+    }
+
+    .brand img {
+        width: 50px;
+        height: 50px;
+        flex-basis: 50px;
+    }
+
+    .brand span {
+        font-size: 12px;
+    }
+
+    .navlinks {
+        gap: 12px;
+    }
+
+    .navlinks a {
+        font-size: 10px;
+    }
+
+    .nav > .btn {
+        padding: 11px 13px;
+        font-size: 9px;
+    }
+}
+
+
+/* 30. MOBILE NAVIGATION */
+@media (max-width: 900px) {
+
+    .nav {
+        min-height: 74px;
+    }
+
+    .menu-btn {
+        display: inline-flex;
+    }
+
+    .navlinks {
+        display: none;
+
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+
+        padding: 18px 22px 24px;
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+
+        background: rgba(5, 12, 29, 0.98);
+        border-bottom: 1px solid var(--line);
+
+        box-shadow: 0 18px 35px #0008;
+    }
+
+    .navlinks.open {
+        display: flex;
+    }
+
+    .navlinks a {
+        width: 100%;
+        padding: 13px 8px;
+
+        font-size: 13px;
+    }
+
+    .navlinks a::after {
+        bottom: 5px;
+    }
+
+    .nav > .btn {
+        display: none;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split {
+        gap: 35px;
+    }
+
+    .footer-grid {
+        gap: 30px;
+    }
+
+}
+
+
+/* 31. SMALL MOBILE */
+@media (max-width: 680px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .nav {
+        min-height: 70px;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+        flex-basis: 45px;
+    }
+
+    .brand span {
+        font-size: 12px;
+    }
+
+    .brand small {
+        font-size: 8px;
+        letter-spacing: 0.16em;
+    }
+
+    .section {
+        padding: 72px 0;
+    }
+
+    .section-head {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .section-head p {
+        margin-top: 12px;
+    }
+
+    .page-hero {
+        padding: 125px 0 60px;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(40px, 11vw, 58px);
+    }
+
+    .grid-3,
+    .grid-2,
+    .split,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .split {
+        gap: 30px;
+    }
+
+    .split-img img {
+        height: 340px;
+    }
+
+    .card img {
+        height: 215px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .banner {
+        display: block;
+        padding: 30px 24px;
+    }
+
+    .banner .btn {
+        margin-top: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .stats {
+        gap: 22px;
+    }
+
+    .stat strong {
+        font-size: 27px;
+    }
+
+    .footer-grid {
+        gap: 28px;
+    }
+
+    .copyright {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+
+        line-height: 1.8;
+    }
+
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .share-btn {
+        right: 19px;
+        bottom: 78px;
+    }
+
+}
+
+
+/* 32. ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* END OF MASTER STYLESHEET */

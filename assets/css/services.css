@@ -1,0 +1,303 @@
+
+/* =====================================================
+   AURA DREAM MAKERS
+   SERVICES PAGE STYLES
+   File: assets/css/services.css
+===================================================== */
+
+/* SERVICES HERO */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    top: -180px;
+    right: -120px;
+    background: radial-gradient(
+        circle,
+        rgba(0, 170, 255, 0.2),
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    animation: servicesTitleIn 0.9s ease both;
+}
+
+.page-hero .lead {
+    animation: servicesTextIn 1s ease 0.15s both;
+}
+
+/* SERVICES SECTION */
+.section {
+    position: relative;
+}
+
+.section-head {
+    margin-bottom: 38px;
+}
+
+.section-head h2 {
+    margin-bottom: 12px;
+}
+
+.section-head p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SERVICES GRID */
+.grid.grid-3 {
+    align-items: stretch;
+}
+
+/* SERVICE CARDS */
+.card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(18, 35, 68, 0.96),
+        rgba(7, 17, 37, 0.98)
+    );
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition:
+        transform 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(0, 170, 255, 0.5);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.3),
+        0 0 28px rgba(0, 170, 255, 0.1);
+}
+
+/* CARD TOP ACCENT */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--gold)
+    );
+    transition: width 0.5s ease;
+}
+
+.card:hover::before {
+    width: 100%;
+}
+
+/* SERVICE CARD BODY */
+.card-body {
+    position: relative;
+    padding: 26px;
+}
+
+.card-body h3 {
+    color: var(--text);
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.card:hover .card-body h3 {
+    color: var(--gold);
+}
+
+.card-body p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SERVICE ICON */
+.card .icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 21px;
+    border-radius: 17px;
+    color: var(--gold);
+    background: linear-gradient(
+        145deg,
+        rgba(0, 170, 255, 0.16),
+        rgba(0, 170, 255, 0.04)
+    );
+    border: 1px solid rgba(0, 170, 255, 0.25);
+    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.06);
+    transition:
+        transform 0.4s ease,
+        color 0.4s ease,
+        background 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.card:hover .icon {
+    transform: translateY(-4px) rotate(-7deg) scale(1.08);
+    color: var(--bg);
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* SERVICE CARD BOTTOM LINE */
+.card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--gold)
+    );
+    transition: width 0.5s ease;
+}
+
+.card:hover::after {
+    width: 100%;
+}
+
+/* SECTION BUTTONS */
+.section .btn {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.section .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.18);
+}
+
+/* CTA BANNER */
+.banner {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 170, 255, 0.25);
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(0, 170, 255, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            rgba(13, 30, 59, 0.98),
+            rgba(8, 18, 39, 0.98)
+        );
+}
+
+.banner h2 {
+    position: relative;
+    z-index: 1;
+}
+
+.banner p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.banner .btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* HERO ANIMATIONS */
+@keyframes servicesTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes servicesTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET RESPONSIVE */
+@media (max-width: 900px) {
+    .grid.grid-3 {
+        gap: 18px;
+    }
+
+    .card-body {
+        padding: 22px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 680px) {
+    .page-hero {
+        padding-top: 65px;
+        padding-bottom: 55px;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3rem);
+    }
+
+    .grid.grid-3 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card-body {
+        padding: 23px;
+    }
+
+    .card .icon {
+        width: 54px;
+        height: 54px;
+    }
+
+    .banner {
+        padding: 26px 20px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .page-hero h1,
+    .page-hero .lead {
+        animation: none;
+    }
+
+    .card,
+    .card .icon,
+    .section .btn {
+        transition: none;
+    }
+}

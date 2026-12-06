@@ -1,0 +1,470 @@
+
+/* =====================================================
+   AURA DREAM MAKERS
+   BOOKING PAGE STYLES
+   File: assets/css/booking.css
+===================================================== */
+
+/* BOOKING HERO */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    top: -180px;
+    right: -120px;
+    background: radial-gradient(
+        circle,
+        rgba(0, 170, 255, 0.2),
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    animation: bookingTitleIn 0.9s ease both;
+}
+
+.page-hero .lead {
+    animation: bookingTextIn 1s ease 0.15s both;
+}
+
+/* BOOKING SECTION */
+.section {
+    position: relative;
+}
+
+.form-wrap {
+    position: relative;
+    max-width: 900px;
+    margin-inline: auto;
+    padding: clamp(22px, 4vw, 40px);
+    overflow: hidden;
+    border: 1px solid rgba(0, 170, 255, 0.2);
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        rgba(18, 35, 68, 0.96),
+        rgba(7, 17, 37, 0.98)
+    );
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(0, 170, 255, 0.06);
+}
+
+.form-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--blue),
+        var(--gold),
+        transparent
+    );
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-grid .field {
+    min-width: 0;
+}
+
+.form-grid .field.full,
+.form-grid .field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* FIELD LABELS */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.field label span,
+.field label .required {
+    color: var(--gold);
+}
+
+/* INPUTS */
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
+    border: 1px solid rgba(120, 180, 255, 0.2);
+    border-radius: 12px;
+    outline: none;
+    color: var(--text);
+    background: rgba(5, 9, 20, 0.65);
+    font: inherit;
+    font-size: 0.92rem;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: rgba(170, 184, 210, 0.55);
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.field select option {
+    color: var(--text);
+    background: var(--panel);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--blue);
+    background: rgba(0, 170, 255, 0.04);
+    box-shadow: 0 0 0 4px rgba(0, 170, 255, 0.1);
+}
+
+/* FILE UPLOAD */
+.field input[type="file"] {
+    min-height: auto;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.field input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 8px;
+    color: #07101f;
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        #62ceff
+    );
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* CHECKBOX */
+.field input[type="checkbox"] {
+    width: 18px;
+    min-height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+/* FORM BUTTON */
+.form-wrap button[type="submit"],
+.form-wrap input[type="submit"] {
+    min-height: 48px;
+    padding: 13px 25px;
+    border: 0;
+    border-radius: 12px;
+    color: #07101f;
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        #62ceff
+    );
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form-wrap button[type="submit"]:hover,
+.form-wrap input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 170, 255, 0.25);
+}
+
+/* CAMERA BOX */
+.camera-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 300px;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px dashed rgba(0, 170, 255, 0.45);
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(0, 170, 255, 0.09),
+            transparent 65%
+        ),
+        rgba(5, 9, 20, 0.55);
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.camera-box:hover {
+    border-color: var(--gold);
+    background-color: rgba(0, 170, 255, 0.04);
+}
+
+/* CAMERA PREVIEW */
+#cameraPreview {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    border-radius: 12px;
+    background: #020617;
+    object-fit: cover;
+}
+
+/* CAMERA PLACEHOLDER */
+#cameraPlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 220px;
+    color: var(--muted);
+    text-align: center;
+}
+
+#cameraPlaceholder::before {
+    content: "📷";
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    color: var(--gold);
+    background: rgba(0, 170, 255, 0.1);
+    font-size: 2rem;
+}
+
+/* CAPTURED IMAGE */
+#capturedImage {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #020617;
+}
+
+/* CANVAS */
+#captureCanvas {
+    display: none;
+    max-width: 100%;
+    height: auto;
+}
+
+/* CAMERA ACTIONS */
+.camera-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.camera-actions button {
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 1px solid rgba(0, 170, 255, 0.3);
+    border-radius: 10px;
+    color: var(--text);
+    background: rgba(0, 170, 255, 0.1);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.camera-actions button:hover {
+    transform: translateY(-2px);
+    border-color: var(--blue);
+    background: rgba(0, 170, 255, 0.2);
+}
+
+.camera-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* PHOTO UPLOAD PREVIEW */
+#photoUpload {
+    cursor: pointer;
+}
+
+#photoPreview,
+#uploadPreview {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    margin: 15px auto 0;
+    border-radius: 14px;
+    object-fit: contain;
+}
+
+/* CAMERA NOTE */
+.preview-note {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* FORM STATUS / MESSAGE */
+.form-message,
+#formMessage {
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* ANIMATIONS */
+@keyframes bookingTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bookingTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .form-wrap {
+        max-width: 100%;
+    }
+
+    .camera-box {
+        min-height: 260px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+    .page-hero {
+        padding-top: 65px;
+        padding-bottom: 55px;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3rem);
+    }
+
+    .form-wrap {
+        padding: 21px 16px;
+        border-radius: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-grid .field.full,
+    .form-grid .field.full-width {
+        grid-column: auto;
+    }
+
+    .camera-box {
+        min-height: 230px;
+        padding: 12px;
+    }
+
+    #cameraPreview,
+    #capturedImage {
+        max-height: 300px;
+    }
+
+    .camera-actions {
+        flex-direction: column;
+    }
+
+    .camera-actions button {
+        width: 100%;
+    }
+
+    .form-wrap button[type="submit"],
+    .form-wrap input[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .page-hero h1,
+    .page-hero .lead {
+        animation: none;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .camera-box,
+    .camera-actions button,
+    .form-wrap button[type="submit"] {
+        transition: none;
+    }
+}

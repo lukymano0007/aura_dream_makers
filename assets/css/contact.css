@@ -1,0 +1,473 @@
+
+/* =====================================================
+   AURA DREAM MAKERS
+   CONTACT PAGE STYLES
+   File: assets/css/contact.css
+===================================================== */
+
+/* CONTACT HERO */
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    top: -180px;
+    right: -120px;
+    background: radial-gradient(
+        circle,
+        rgba(0, 170, 255, 0.2),
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    animation: contactTitleIn 0.9s ease both;
+}
+
+.page-hero .lead {
+    animation: contactTextIn 1s ease 0.15s both;
+}
+
+/* CONTACT SECTION */
+.section {
+    position: relative;
+}
+
+/* CONTACT GRID */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+}
+
+/* CONTACT INFORMATION */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-info h2,
+.contact-info h3 {
+    color: var(--text);
+}
+
+/* CONTACT DETAIL CARDS */
+.contact-card,
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        rgba(18, 35, 68, 0.94),
+        rgba(7, 17, 37, 0.98)
+    );
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.contact-card:hover,
+.contact-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 170, 255, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* CONTACT ICON */
+.contact-card .icon,
+.contact-item .icon {
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: var(--gold);
+    background: rgba(0, 170, 255, 0.1);
+    border: 1px solid rgba(0, 170, 255, 0.2);
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+.contact-card:hover .icon,
+.contact-item:hover .icon {
+    transform: rotate(-7deg) scale(1.08);
+    background: rgba(244, 184, 46, 0.15);
+}
+
+/* CONTACT TEXT */
+.contact-card h3,
+.contact-item h3 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.contact-card p,
+.contact-item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* CONTACT LINKS */
+.contact-card a,
+.contact-item a {
+    color: var(--blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-card a:hover,
+.contact-item a:hover {
+    color: var(--gold);
+}
+
+/* CONTACT FORM */
+.form-wrap {
+    position: relative;
+    padding: clamp(22px, 4vw, 35px);
+    overflow: hidden;
+    border: 1px solid rgba(0, 170, 255, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(18, 35, 68, 0.96),
+        rgba(7, 17, 37, 0.98)
+    );
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(0, 170, 255, 0.06);
+}
+
+.form-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--blue),
+        var(--gold),
+        transparent
+    );
+}
+
+/* CONTACT FORM HEADING */
+.form-wrap h2,
+.form-wrap h3 {
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-grid .field {
+    min-width: 0;
+}
+
+.form-grid .field.full,
+.form-grid .field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* FORM FIELDS */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
+    border: 1px solid rgba(120, 180, 255, 0.2);
+    border-radius: 12px;
+    outline: none;
+    color: var(--text);
+    background: rgba(5, 9, 20, 0.65);
+    font: inherit;
+    font-size: 0.92rem;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: rgba(170, 184, 210, 0.55);
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.field select option {
+    color: var(--text);
+    background: var(--panel);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--blue);
+    background: rgba(0, 170, 255, 0.04);
+    box-shadow: 0 0 0 4px rgba(0, 170, 255, 0.1);
+}
+
+/* CONTACT SUBMIT BUTTON */
+.form-wrap button[type="submit"],
+.form-wrap input[type="submit"] {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 12px;
+    color: #07101f;
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        #62ceff
+    );
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form-wrap button[type="submit"]:hover,
+.form-wrap input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 170, 255, 0.25);
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid rgba(37, 211, 102, 0.35);
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        #128c50,
+        #25d366
+    );
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.2);
+}
+
+/* CONTACT MAP */
+.contact-map {
+    width: 100%;
+    min-height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.contact-map iframe {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    border: 0;
+}
+
+/* CONTACT STATUS MESSAGE */
+.form-message,
+#formMessage {
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* CONTACT CTA BANNER */
+.banner {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 170, 255, 0.25);
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(0, 170, 255, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            rgba(13, 30, 59, 0.98),
+            rgba(8, 18, 39, 0.98)
+        );
+}
+
+.banner p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* ANIMATIONS */
+@keyframes contactTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contactTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .contact-grid {
+        gap: 22px;
+    }
+
+    .contact-card,
+    .contact-item {
+        padding: 17px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+    .page-hero {
+        padding-top: 65px;
+        padding-bottom: 55px;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3rem);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .form-wrap {
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-grid .field.full,
+    .form-grid .field.full-width {
+        grid-column: auto;
+    }
+
+    .contact-card,
+    .contact-item {
+        padding: 16px;
+    }
+
+    .contact-map,
+    .contact-map iframe {
+        min-height: 240px;
+    }
+
+    .form-wrap button[type="submit"],
+    .form-wrap input[type="submit"] {
+        width: 100%;
+    }
+
+    .whatsapp-btn {
+        width: 100%;
+    }
+
+    .banner {
+        padding: 26px 20px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .page-hero h1,
+    .page-hero .lead {
+        animation: none;
+    }
+
+    .contact-card,
+    .contact-item,
+    .contact-card .icon,
+    .contact-item .icon,
+    .field input,
+    .field select,
+    .field textarea,
+    .form-wrap button,
+    .whatsapp-btn {
+        transition: none;
+    }
+}
